@@ -1,0 +1,2663 @@
+type Query {
+    getById(id: String!, queryType: QueryType!, country: String = "USA"): RelationEntity
+    getByAddress(address: String!, country: String = "USA", matchMode: MatchMode! = STANDARD): AddressRelationEntity
+    getByTextSearch(address: String, postalCode: String, searchText: String!, matchType: MatchType = EXACT, distance: Float = 1000.0, limit: Int = 50, longitude: Float, latitude: Float): TextSearchRelationEntity
+    getParcelByOwner(id: String,queryType: QueryType, address: String, distance: Float = 1000.0, limit: Int = 50): ParcelByOwnerRelationEntity
+    getBySpatial(wkt: String, geoJson: String, address: String, spatialFunction: SpatialFunction!, inputID: String, country: String = "USA"): SpatialRelationEntity
+}
+
+type ExtendedDetails {
+    value: String
+    description: String
+}
+
+type ExtendedDetailsFloat {
+    value: Float
+    description: String
+}
+
+type ExtremeDetails {
+    baseLineModel: Int
+    extremeModel: Int
+}
+
+type ExtremeDetailsString {
+    baseLineModel: String
+    extremeModel: String
+}
+
+type ExtremeDetailsFloat {
+    baseLineModel: Float
+    extremeModel: Float
+}
+
+scalar BigDecimal
+scalar GeoJSON
+scalar BigInteger
+scalar LocalDate
+scalar LocalDateTime
+scalar Map
+
+"Supported values for queryType argument"
+enum QueryType {
+    PRECISELY_ID
+    PARCEL_ID
+    BUILDING_ID,
+    PLACE_ID,
+    DUNS_ID,
+    GERS_ID
+}
+
+enum MatchMode{
+    EXACT
+    STANDARD
+    RELAXED
+}
+
+"Supported values for matchType argument"
+enum MatchType {
+    EXACT
+    FUZZY
+}
+
+enum  SpatialFunction {
+    INTERSECTS
+    WITHIN
+    CONTAINS
+    TOUCHES
+    OVERLAPS
+}
+
+
+type SpatialRelationEntity {
+    queryCredits: String
+    inputID: String
+    addresses( pageNumber: Int,pageSize: Int): AddressPage
+    buildings( pageNumber: Int,pageSize: Int): BuildingPage
+    parcels (pageNumber: Int,pageSize: Int): ParcelPage
+    places (pageNumber: Int,pageSize: Int): PlacePage
+    wildfireRisk (pageNumber: Int,pageSize: Int): WildfireRiskPage
+    floodRisk (pageNumber: Int,pageSize: Int): FloodRiskPage
+}
+
+type ParcelByOwnerRelationEntity{
+    queryCredits: String
+    parcels: ParcelPage
+}
+
+type TextSearchRelationEntity{
+    queryCredits: String
+    places: PlacesEntityPage
+}
+
+type RelationEntity {
+    queryCredits: String
+    inputID: String
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    replacementCost(pageNumber: Int, pageSize: Int): ReplacementCostPage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    neighborhoods: Neighborhoods
+    schools: Schools
+    datalinkDunAndBradstreet(pageNumber: Int, pageSize: Int): DataLinkDunAndBradstreetPage
+    datalinkOverture(pageNumber: Int, pageSize: Int): DatalinkOverturePage
+    datalinkGeoXRoof(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXRoofPage
+    datalinkGeoXProperty(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXPropertyPage
+    datalinkGeoXVegetation(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXVegetationPage
+    historicalSales(relationshipType: [Int], pageNumber: Int, pageSize: Int, beforeContractDate: String, afterContractDate: String): HistoricalSalesPage
+    wildfireRisk (relationshipType: [Int],pageNumber: Int,pageSize: Int): WildfireRiskPage
+    earthRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): EarthRiskPage
+    coastalRisk(relationshipType: [Int],pageNumber: Int,pageSize: Int): CoastalRiskPage
+    historicalWeatherRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): HistoricalWeatherRiskPage
+    floodRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): FloodRiskPage
+    propertyFireRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): PropertyFireRiskPage
+    groundView(relationshipType: [Int],pageNumber: Int,pageSize: Int): GroundViewPage
+    crimeIndex(relationshipType: [Int], pageNumber: Int, pageSize: Int): CrimeIndexPage
+    psyteGeodemographics(relationshipType: [Int], pageNumber: Int,pageSize: Int): PsyteGeodemographicsPage
+    serviceability(relationshipType: [Int],pageNumber: Int,pageSize: Int, residentialBusinessIndicator: String): ServiceabilityPage
+    placeIQMetrics(lookback: Int, pageNumber: Int, pageSize: Int): PlaceIQMetricsPage
+}
+
+type AddressRelationEntity {
+    queryCredits: String
+    inputID: String
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    replacementCost(pageNumber: Int, pageSize: Int): ReplacementCostPage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    neighborhoods: Neighborhoods
+    schools: Schools
+    datalinkDunAndBradstreet(pageNumber: Int, pageSize: Int): DataLinkDunAndBradstreetPage
+    datalinkOverture(pageNumber: Int, pageSize: Int): DatalinkOverturePage
+    datalinkGeoXRoof(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXRoofPage
+    datalinkGeoXProperty(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXPropertyPage
+    datalinkGeoXVegetation(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXVegetationPage
+    historicalSales(relationshipType: [Int], pageNumber: Int, pageSize: Int, beforeContractDate: String, afterContractDate: String): HistoricalSalesPage
+    wildfireRisk (relationshipType: [Int],pageNumber: Int,pageSize: Int): WildfireRiskPage
+    earthRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): EarthRiskPage
+    coastalRisk(relationshipType: [Int],pageNumber: Int,pageSize: Int): CoastalRiskPage
+    historicalWeatherRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): HistoricalWeatherRiskPage
+    floodRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): FloodRiskPage
+    propertyFireRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): PropertyFireRiskPage
+    groundView(relationshipType: [Int],pageNumber: Int,pageSize: Int): GroundViewPage
+    crimeIndex(relationshipType: [Int], pageNumber: Int, pageSize: Int): CrimeIndexPage
+    psyteGeodemographics(relationshipType: [Int], pageNumber: Int,pageSize: Int): PsyteGeodemographicsPage
+    serviceability(relationshipType: [Int],pageNumber: Int,pageSize: Int, residentialBusinessIndicator: String): ServiceabilityPage
+    addressGeocode: GeocodeResult
+    placeIQMetrics(lookback: Int, pageNumber: Int, pageSize: Int): PlaceIQMetricsPage
+}
+
+"Geocode Result from addressing service"
+type GeocodeResult {
+    data: [AddressGeocodeResponse]
+}
+
+type AddressGeocodeResponse {
+    score: Int
+    address: Map
+    addressLines: [String]
+    location: Map
+    explanation: Map
+    customFields: Map
+}
+
+# ---------------------------------------------------- DATASETS START -------------------------------------------------------------------------
+
+""" Building Information:  """
+type Building {
+    "Unique building identifier"
+    buildingID: String
+    "Building type residential/business classification"
+    buildingType: ExtendedDetails
+    "Unique ID from the Department of Energy that is based on building shape. This ID is not persistent."
+    ubid: String
+    "Combination of the FIPS codes for the state (first two digits) and county (last three digits) in which the property is located"
+    fips: String
+    "Geography ID; 15-digit ID from TIGER block (state FIPS, county FIPS, tract FIPS, block group FIPS, and block FIPS)"
+    geographyID: String
+    "Longitude of polygon centroid"
+    longitude: BigDecimal
+    "Latitude of polygon centroid"
+    latitude: BigDecimal
+    "Elevation at building centroid, in feet above sea level. Value will be -9,999 when no elevation data is available."
+    elevation: Float
+    "Highest elevation along building polygon perimeter, in feet above sea level"
+    maximumElevation: Float
+    "Lowest elevation along building polygon perimeter, in feet above sea level"
+    minimumElevation: Float
+    "Total area of building in square feet"
+    buildingArea: Float
+    "GeoJSON Polygon geometry"
+    geometry: GeoJSON
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    replacementCost(pageNumber: Int, pageSize: Int): ReplacementCostPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+    historicalSales(relationshipType: [Int], pageNumber: Int, pageSize: Int, beforeContractDate: String, afterContractDate: String): HistoricalSalesPage
+    datalinkGeoXRoof(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXRoofPage
+    datalinkGeoXProperty(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXPropertyPage
+    datalinkGeoXVegetation(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXVegetationPage
+    floodRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): FloodRiskPage
+}
+
+""" Parcel Boundary Information: """
+type Parcel {
+    "Unique feature ID for boundary record. Also primary key for this table. Use this field to join to the Parcel Addresses table."
+    parcelID: String
+    "FIPS code of the state and county in which the parcel is located"
+    fips: String
+    "Geography ID; 15-digit ID from TIGER Block (state FIPS, county FIPS, census tract, block group, and block)"
+    geographyID: String
+    "Unique parcel APN derived from parcel geometry. May differ from TAX_APN obtained from tax assessor."
+    apn: String
+    "Parcel area in square feet, rounded to nearest square foot. Max area is 967,730,769,493 square feet."
+    parcelArea: Float
+    "Parcel location longitude (WGS84). Calculated from parcel geometry so that resulting coordinate is inside parcel."
+    longitude: BigDecimal
+    "Parcel location latitude (WGS84). Calculated from parcel geometry so that resulting coordinate is inside parcel."
+    latitude: BigDecimal
+    "Address ID; primary key for this table"
+    elevation: Float
+    "GeoJSON Polygon geometry"
+    geometry: GeoJSON
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    replacementCost(pageNumber: Int, pageSize: Int): ReplacementCostPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+    historicalSales(relationshipType: [Int], pageNumber: Int, pageSize: Int, beforeContractDate: String, afterContractDate: String): HistoricalSalesPage
+    datalinkGeoXRoof(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXRoofPage
+    datalinkGeoXProperty(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXPropertyPage
+    datalinkGeoXVegetation(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXVegetationPage
+    floodRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): FloodRiskPage
+}
+
+""" Address Information: """
+type Address {
+    "PreciselyID, unique ID for an addressable location"
+    preciselyID: String
+    "House number"
+    addressNumber: String
+    "Street name"
+    streetName: String
+    "Unit type designator (Apt., Unit, etc.)."
+    unitType: String
+    "Secondary address unit number"
+    unit: String
+    "City name"
+    city: String
+    "State abbreviation"
+    admin1ShortName: String
+    "ZIP Code"
+    postalCode: String
+    "ZIP+4 extension"
+    postalCodeExtension: String
+    "The precision location for the coordinate location."
+    locationCode: ExtendedDetails
+    "Geography ID: 15-digit ID from TIGER"
+    geographyID: String
+    "Latitude (6 decimal places)."
+    latitude: String
+    "Longitude (6 decimal places)."
+    longitude: String
+    "PreciselyID of parent record, if applicable"
+    parentPreciselyID: String
+    "Property type classification. Refer Field Value Key tab for more information"
+    propertyType: ExtendedDetails
+    "FIPS code of the state and county in which the Address is located"
+    fips: String
+    addressFamily(relationshipType: [Int], pageNumber: Int, pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int, pageSize: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int, pageSize: Int, buildingType: String): BuildingPage
+    replacementCost(pageNumber: Int, pageSize: Int): ReplacementCostPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int, pageSize: Int, propertyCategory:String): PropertyAttributePage
+    places(relationshipType: [Int], pageNumber: Int, pageSize: Int, sic8Description: String): PlacePage
+    serviceability(relationshipType: [Int],pageNumber: Int,pageSize: Int, residentialBusinessIndicator: String): ServiceabilityPage
+    coastalRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): CoastalRiskPage
+    propertyFireRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): PropertyFireRiskPage
+    floodRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): FloodRiskPage
+    earthRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): EarthRiskPage
+    wildfireRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): WildfireRiskPage
+    historicalWeatherRisk(relationshipType: [Int], pageNumber: Int,pageSize: Int): HistoricalWeatherRiskPage
+    psyteGeodemographics(relationshipType: [Int], pageNumber: Int,pageSize: Int): PsyteGeodemographicsPage
+    crimeIndex(relationshipType: [Int], pageNumber: Int, pageSize: Int): CrimeIndexPage
+    groundView(relationshipType: [Int], pageNumber: Int, pageSize: Int): GroundViewPage
+    historicalSales(relationshipType: [Int], pageNumber: Int, pageSize: Int, beforeContractDate: String, afterContractDate: String): HistoricalSalesPage
+    datalinkGeoXRoof(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXRoofPage
+    datalinkGeoXProperty(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXPropertyPage
+    datalinkGeoXVegetation(relationshipType: [Int],pageNumber: Int,pageSize: Int): DatalinkGeoXVegetationPage
+    placeIQMetrics(lookback: Int, pageNumber: Int, pageSize: Int): PlaceIQMetricsPage
+}
+
+type ReplacementCost {
+    "Unique and persistent ID for a tax record. This ID serves as the unique record ID for the Property Attributes Assessment. Use this field to link to the Precisely Property Historical Sales Product."
+    propertyAttributeID: String
+    "Unique ID for an addressable location. Not always available."
+    preciselyID: String
+    "For secondary (child) address records (e.g. units, apartments, or suites), the Precisely ID of the parent address. Only present when applicable."
+    parentPreciselyID: String
+    "Link ID between Precisely Parcel Boundaries and Property Attributes Assessment datasets."
+    plinkID: String
+    "Replacement cost in USD"
+    replacementCostUSD: Int
+    "Replacement Cost Confidence"
+    replacementCostConfidenceCode: String
+}
+
+""" Property Attributes Information: """
+type PropertyAttribute {
+    "Unique and persistent ID for a tax record. This ID serves as the unique record ID for the Property Attributes Assessment. Use this field to link to the Precisely Property Historical Sales Product."
+    propertyAttributeID: String
+    "Unique ID for an addressable location. Not always available."
+    preciselyID: String
+    "For secondary (child) address records (e.g. units, apartments, or suites), the Precisely ID of the parent address. Only present when applicable."
+    parentPreciselyID: String
+    "Link ID between Precisely Parcel Boundaries and Property Attributes Assessment datasets."
+    plinkID: String
+    "Property Owner full Name"
+    owner: String
+    "Property Owner2 full Name or DBA name"
+    owner2: String
+    "Property owner's first name"
+    ownerFirstName: String
+    "Property owner's middle name"
+    ownerMiddleName: String
+    "Property owner's last name. May contain suffix (Jr., Sr., I, II, etc.)"
+    ownerLastName: String
+    "First name of the second owner of the property"
+    owner2FirstName: String
+    "Middle name of the second owner of the property"
+    owner2MiddleName: String
+    "Last name of the second owner of the property. May contain suffix (Jr., Sr., I, II, etc.)"
+    owner2LastName: String
+    "Indicates whether the property is owned by an individual or individuals, a business or corporation, or a government entity. Refer to Field Value Key tab for values. Note:  This field does not indicate the type of property (residential, vacant, etc.)"
+    ownerType: ExtendedDetails
+    "Property Owner ID"
+    ownerID: String
+    "Property 2nd Owner ID"
+    owner2ID: String
+    "Code indicating ownership terms. Identifies how the assessee took title (vesting) or describes the type of entity (by ID) based on conversion. Refer to the Field Value Key tab of this workbook. Present when available."
+    ownerVestingCode: ExtendedDetails
+    "Formatted first line of the address to which the tax bill is sent"
+    taxAddressline: String
+    "City name"
+    taxCity: String
+    "State abbreviation"
+    taxAdmin1ShortName: String
+    "ZIP Code"
+    taxPostalCode: String
+    "Zip+4 extension"
+    taxPostalCodeExtension: String
+    "Formatted first line of the property's physical address"
+    propertyAddressLine: String
+    "City name"
+    propertyCity: String
+    "State abbreviation"
+    propertyAdmin1ShortName: String
+    "Zip Code"
+    propertyPostalCode: String
+    "Zip+4"
+    propertyPostalCodeExtension: String
+    "Indicates whether the physical address has been determined to be vacant by the USPS. Refer to Field Value Key tab for values."
+    propertyVacancy: ExtendedDetails
+    "Property type classification derived from standardized land use code. Refer to Field Value Key tab for values."
+    propertyCategory: ExtendedDetails
+    "Absentee owner indicator code. Refer to Field Value Key tab for values."
+    absenteeOwnerCode: ExtendedDetails
+    "Formatted assessor's parcel number (APN) or parcel identification number - an identifier assigned by the assessing agency to simplify the identification of parcels. APN formatting and composition vary by agency, but the APN is usually composed of map-book, page, and parcel numbers. Some jurisdictions use section-township-range values as part of the APN."
+    apn: String
+    "APN used previously to identify the property, or an alternate APN, if available. Since this field provides a way to tie parcel information back to old APNs, the old APN will supersede an alternate APN. This field is populated for a period of no more than five years from the time an assessing agency changes its parcel numbering system."
+    oldAPN: String
+    "Indicates whether the value in OLD_APN is an old or alternate APN. Subdivision/Split – When an APN was 1 parcel number last year and this year it has been split into multiple parcels in the new edition file; the parcels in the new edition should have field Alt/Old APN  populated with the 1 parcel number from last year’s file and move “S” to Alt/Old APN Indicator field."
+    alternateOldAPN: String
+    "Sequence number assigned to ensure the uniqueness of each APN. Parcels with the same APN can have different owners, addresses, or land use. A sequence number (e.g. 10132021A seq 001) is added to differentiate parcels having the same APN."
+    apnSequence: String
+    "Combination of state FIPS code (first two digits) and county FIPS code (last 3 digits)"
+    fips: String
+    "Geography ID: 15-digit ID from TIGER, Block (state FIPS, county FIPS, census, tract, block group, and block)"
+    geographyID: String
+    "Standardized land use code. Refer to Field Value Key tab of this worksheet for more information. Note: A code of 1999 is based on the following criteria: 1) Land use in the source file is generally indicated as residential. Some jurisdictions may classify residential lots as residential properties. 2) Improvement value is greater than zero 3) The property is owner-occupied or contains a homeowner exemption 4) If there is no land use designation, BEDROOM and BATH fields are populated."
+    standardizedLandUseCode: ExtendedDetails
+    "Land use description taken directly from the source file, edited to include user-friendly terminology without the loss of any regional or local references."
+    countyLandUseDescription: String
+    "This field contains the land use code used by the county for land use classification. These codes are usually numeric, but sometimes they are alphanumeric."
+    countyLandUseCode: String
+    "Parcel latitude (DECIMAL value)"
+    latitude: Float
+    "Parcel longitude (DECIMAL value)"
+    longitude: Float
+    "Location match code from Precisely Spectrum Geocoding. Please refer link for code descriptions."
+    locationCode: String
+    "The name of the subdivision, plat, or tract in which the property is located"
+    legalSubdivisionName: String
+    "Jurisdiction in which the property is located. Value may be Unincorporated if applicable. Provides a description of the code found in the LEGAL_DIS field. Not necessarily the same as CITY value."
+    legalJurisdiction: String
+    "Total land area in acres"
+    propertyAreaAcres: Float
+    "Total land area in square feet"
+    propertyAreaSquareFootage: Float
+    "Frontage - length of the street-facing portion of the property, in feet. Populated when provided by the jurisdiction."
+    propertyFrontageFootage: Float
+    "Length between the front and back of the property, in feet. Populated when provided by the jurisdiction."
+    propertyDepthFootage: Float
+    "Code(s) identifying features or location characteristics that might influence the value or desirability of a parcel (e.g. waterfront location, traffic patterns, etc.). This field can contain up to two values. Refer to the Field Value Key tab of this workbook."
+    siteInfluence: ExtendedDetails
+    "Year the primary structure on the property was built"
+    yearBuilt: String
+    "The first year in which the building was assessed with its current components. If, for example, a building was constructed in 1960 and added to in 1974, BLDG_YRBLD would be 1960 and BLDG_EFFYRBLD would be 1974."
+    effectiveYearBuilt: String
+    "Total number of buildings or structures on a single parcel, as reported in assessment roll. Note: When a multi-record condition exists, this field will reflect the number of improvement records in the source file."
+    buildingCount: Float
+    "Area of the primary structure on the property. When multiple building areas for a structure are provided, the preferred value of this field is living area for residential structures and total area for all other structures."
+    buildingSquareFootage: Float
+    "Code indicating the source used to populate the BLDG_SQFT field.  Refer to Field Value Key, BLDG_AREAIND1-7 values."
+    buildingSquareFootageCode: ExtendedDetails
+    "Building style. Refer to Field Value Key tab of this workbook."
+    buildingStyle: ExtendedDetails
+    "Actual number of stories in structure or code indicating number of stories (see Field Value Key tab of this workbook). Note: A number followed by a plus sign ( + ) indicates either a fractional story less than 1/2 (i.e. 2+) or an attic/basement combination (2+AB)."
+    buildingStories: ExtendedDetails
+    "Number of units reported in the assessment roll. Primarily used for apartment buildings."
+    buildingUnitNumber: String
+    "Building quality code. Refer to Field Value Key for values."
+    buildingQuality: ExtendedDetails
+    "Primary building type code. Refer to Field Value Key tab for values."
+    buildingType: ExtendedDetails
+    "Primary improvement type code. Refer to Field Value Key tab for values."
+    buildingImprovementType: ExtendedDetails
+    "Indicates whether the property is a mobile home. Refer to Field Value Key tab for values."
+    mobileHome: ExtendedDetails
+    "Code indicating the physical condition of the building. Refer to Field Value Key tab for values."
+    buildingCondition: ExtendedDetails
+    "Code indicating primary construction method. Refer to Field Value Key tab for values."
+    buildingConstruction: ExtendedDetails
+    "Code indicating type or finish of exterior walls. Refer to Field Value Code tab for values."
+    exteriorWalls: ExtendedDetails
+    "Code indicating type of roof framing used in structure. Refer to Field Value Key tab for values."
+    roofFrameType: ExtendedDetails
+    "Code indicating type of roof covering used on the primary improvement on the property. Note: This information is not always available in the source file. Refer to Field Value Key tab for values."
+    roofCover: ExtendedDetails
+    "Code indicating architectural style of roof. Refer to Field Value Key for values."
+    roofShape: ExtendedDetails
+    "Area of a building that is used for general habitation.  This is typically the area of a building that is heated or air conditioned and does not include garage, porch or basement square footage."
+    livingSquareFootage: Float
+    "Square footage for the entire building"
+    grossSquareFootage: Float
+    "Square footage used by the local assessing authority to determine improvement value.  This figure is typically 100 percent of the living area, plus lower percentage of non-living area."
+    grossAdjustedSquareFootage: Float
+    "Area of building features (e.g. garage, porch, basement)"
+    buildingArea1SquareFootage: Float
+    "Two-character code describing feature area. Single character can be combined with F for finished or U for unfinished."
+    buildingArea1Code: ExtendedDetails
+    "Area of building features (e.g. garage, porch, basement)"
+    buildingArea2SquareFootage: Float
+    "Two-character code describing feature area. Single character can be combined with F for finished or U for unfinished."
+    buildingArea2Code: ExtendedDetails
+    "Area of building features (e.g. garage, porch, basement)"
+    buildingArea3SquareFootage: Float
+    "Two-character code describing feature area. Single character can be combined with F for finished or U for unfinished."
+    buildingArea3Code: ExtendedDetails
+    "Area of building features (e.g. garage, porch, basement)"
+    buildingArea4SquareFootage: Float
+    "Two-character code describing feature area. Single character can be combined with F for finished or U for unfinished."
+    buildingArea4Code: ExtendedDetails
+    "Area of building features (e.g. garage, porch, basement)"
+    buildingArea5SquareFootage: Float
+    "Two-character code describing feature area. Single character can be combined with F for finished or U for unfinished."
+    buildingArea5Code: ExtendedDetails
+    "Area of building features (e.g. garage, porch, basement)"
+    buildingArea6SquareFootage: Float
+    "Two-character code describing feature area. Single character can be combined with F for finished or U for unfinished."
+    buildingArea6Code: ExtendedDetails
+    "Area of building features (e.g. garage, porch, basement)"
+    buildingArea7SquareFootage: Float
+    "Two-character code describing feature area. Single character can be combined with F for finished or U for unfinished."
+    buildingArea7Code: ExtendedDetails
+    "Code indicating type of basement. Refer to Field Value Key tab for values."
+    basementType: ExtendedDetails
+    "Total square footage of basement, including finished and unfinished areas"
+    basementSquareFootage: Float
+    "Code indicating type of foundation. Refer to Field Value Key tab for values."
+    foundationType: ExtendedDetails
+    "Fire insurance building classification code used for commercial/industrial buildings. Refer to Field Value Key tab for values."
+    buildingClass: ExtendedDetails
+    "Code indicating composition of Interior walls. Refer to Field Value Key tab for values."
+    interiorWalls: ExtendedDetails
+    "Code indicating type of floor construction. Refer to Field Value Key tab for values."
+    floorType: ExtendedDetails
+    "Total number of rooms in the primary building"
+    roomCount: Float
+    "Total number of bedrooms (with closets) in the primary building"
+    bedroomCount: Float
+    "Code(s) describing rooms in the house or main building, if provided by assessing jurisdiction. Up to 5 codes may be present per parcel. Refer to Field Key Value tab for codes."
+    otherRoomCodes: ExtendedDetails
+    "Number of bathrooms, including partial baths. Refer to Field Key Value tab"
+    bathroomCount: ExtendedDetailsFloat
+    "If the assessing agency provides separate fields for full and partial baths, the number of full baths will be listed in the BATH_CT  field and the number of partial baths in this field."
+    partialBathroomCount: Float
+    "Total number of bathroom fixtures - sinks, toilets, bathtubs, and shower heads"
+    bathroomFixtureCount: Float
+    "Number of plumbing features in the primary building or improvement as reported by the assessing agency"
+    plumbingFixtureCount: String
+    "Code indicating the type of air conditioning used in the building. Refer to Field Value Key tab for values."
+    coolingType: ExtendedDetails
+    "Code indicating type of garage or carport. Refer to Field Value Key for values."
+    garageType: ExtendedDetails
+    "Total square footage of primary garage or parking area, including both finished and unfinished areas."
+    parkingAreaSquareFootage: Float
+    "Total number of parking spaces or car capacity of the garage or parking area"
+    parkingCount: Float
+    "Indicates if pool is present"
+    pool: String
+    "Code indicating type of pool construction and amenities. Refer to Field Value Key field for values."
+    poolType: ExtendedDetails
+    "Code indicating type of heating system. Refer to Field Value Key tab for values."
+    heatingType: ExtendedDetails
+    "Code indicating type of electrical service in building. Refer to Field Value Key tab for values."
+    energyType: ExtendedDetails
+    "Code indicating type of heating fuel used. Refer to Field Value Key tab for values."
+    fuelType: ExtendedDetails
+    "Type of waste disposal/sewage system"
+    sewerType: String
+    "Water system type"
+    waterType: String
+    "Indicates presence or number of elevators"
+    elevatorCount: String
+    "Identifies the extra selling features that add to the value of property, such as a tennis court or golf course. This data is provided by the jurisdiction, but typically does not indicate the size of the amenity. This field can contain up to five codes. Refer to Field Value Key tab for values."
+    amenities: ExtendedDetails
+    "Date on which property information was last updated"
+    propertyRecordLastUpdate: LocalDate
+    "Arbitrary parcel identifier, assigned by the assessing agency for tax purposes. Present when provided in assessment file."
+    taxAccountNumber: String
+    "Date (YYYY-MM-DD format) on which the assessment file was generated or on which it was received by the vendor"
+    assessmentFileGeneratedDate: LocalDate
+    "Date (YYYY-MM-DD format) of the most recent sale as listed in assessment records, if available, otherwise the date on which the property was sold to the current owner"
+    assessmentRecordingDate: LocalDate
+    "Code describing the type of document listed in tax/assessment records as being used to transfer the property during the most recent sale (if available). Refer to Field Value Key tab for values."
+    assessmentDocumentType: ExtendedDetails
+    "Most recent sale price of the parcel (if available), expressed in whole dollars. Availability varies by jurisdiction."
+    saleAmount: BigInteger
+    "Sales price code. Refer to Field Value Key tab for values."
+    saleCode: ExtendedDetails
+    "If available, the book or folio number assigned to the most recent sale by the assessing jurisdiction. Used for identification purposes and to establish the order in which the sale was recorded."
+    recorderBookNumber: String
+    "If available, the page number assigned to the most recent sale by the assessing jurisdiction. Used for identification purposes and to establish the order in which the sale was recorded."
+    recorderPageNumber: String
+    "Sequential number assigned to property transfer documents at the time of sale."
+    recorderDocumentNumber: String
+    "If available, date of sale (YYYY-MM-DD format) to previous owner, as recorded in assessment records"
+    priorSaleDate: LocalDate
+    "Sale price code for previous transfer. Refer to Field Value Key for values."
+    priorSaleDocumentCode: ExtendedDetails
+    "If available, sale price of previous transfer as listed in assessment records"
+    priorSaleAmount: BigInteger
+    "If available, the book or folio number assigned to the previous sale by the assessing jurisdiction. Used for identification purposes and to establish the order in which the sale was recorded."
+    priorSaleBookNumber: String
+    "If available, the page number assigned to the previous sale by the assessing jurisdiction. Used for identification purposes and to establish the order in which the sale was recorded."
+    priorSalePageNumber: String
+    "Sequential number assigned to property transfer documents at the time of previous transfer."
+    priorSaleDocumentNumber: String
+    "The amount of property tax for which the taxpayer was billed for the tax year, expressed in dollars and cents. Notes:"
+    taxAmount: Float
+    "Year in which the amount in TAX_AMT field was levied"
+    taxYear: String
+    "Year in which any unpaid property taxes became delinquent"
+    taxDelinquentYear: String
+    "Year for which values in Assessed Value fields (below) are calculated. If a fiscal year (e.g. 2020-2021), only the starting year of the range is listed."
+    assessmentYear: String
+    "The total assessed value of the property's land and improvement values as provided by the county or local tax/assessment authority"
+    totalAssessedValue: BigInteger
+    "The assessed land values as provided by the county or local tax/assessment authority"
+    landAssessedValue: BigInteger
+    "The assessed improvement values as provided by the county or local tax/assessment authority"
+    improvementAssessedValue: BigInteger
+    "The year the Market Values Fields were established.  Normally, this is a constant year for all records with a market value > zero, although there are cases where the county file contains the year each parcel was physically appraised and in such cases we move the Market Value year specific to each parcel resulting in several different values per county."
+    marketValueYear: String
+    "Total market value of the property's land and improvement values as provided by the county or local tax/assessment authority"
+    totalMarketValue: BigInteger
+    "Market land values as provided by the county or local tax/assessment authority"
+    landMarketValue: BigInteger
+    "Market improvement values as provided by the county or local tax/assessment authority"
+    improvementMarketValue: BigInteger
+    "Total appraised value of land and improvements, as provided by the county or local tax/assessment authority"
+    totalAppraisedValue: BigInteger
+    "The appraised land values as provided by the county or local tax/assessment authority"
+    landAppraisedValue: BigInteger
+    "The appraised improvement values as provided by the county or local tax/assessment authority"
+    improvementAppraisedValue: BigInteger
+    "Property tax exemption code(s) (maximum 4). Refer to Field Value Key tab for values."
+    taxExemptionCodes: ExtendedDetails
+    "Represents separate tax jurisdictions within the county as provided on the county tax/assessment roll"
+    taxRateCode: String
+    syntheticPropertyRecordIdentifier: String
+    newConstruction: String
+    homeOwnersAssociation: String
+    homeOwnersAssociationPhoneNumber: String
+    homeOwnersAssociationDues1: Float
+    homeOwnersAssociationDues2: Float
+    homeOwnersAssociationDuesPeriod1: String
+    homeOwnersAssociationDuesPeriod2: String
+    propertyIncome: Float
+    propertyRental: String
+    propertyLeaseAmount: Float
+    propertyLeasePeriod: String
+    pricePerSquareFeet: Float
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+    historicalSales(relationshipType: [Int], pageNumber: Int, pageSize: Int, beforeContractDate: String, afterContractDate: String): HistoricalSalesPage
+}
+
+type PlacesEntity{
+    "Unique numeric identifier. This field has been superseded by the POIID but has been retained for legacy customers."
+    PBID: BigInteger
+    "Unique ID for each record in the product."
+    pointOfInterestID: String
+    "Unique identifier for the address record. Not available in all countries."
+    preciselyID: String
+    "PBKEY parent address record, if applicable. Identifies the parent building for secondary addresses. Not available in all countries."
+    parentPreciselyID: String
+    "Primary/Registered name of the business"
+    businessName: String
+    "Precisely standardized brand name used by the business. BRANDNAME is only populated for certain countries and brands. Please refer to the Product Metrics for coverage information."
+    brandName: String
+    "Trading style name/brand name used by a business"
+    tradeName: String
+    "Franchise name"
+    franchiseName: String
+    "Three-character ISO code of the country"
+    countryIsoAlpha3Code: String
+    "Locality information via Precisely Spectrum Technology Platform"
+    localityName: String
+    "Name of the city where the business is physically located"
+    city: String
+    "District name or equivalent. Each country has it's own Administrative structure. AREANAME2 may not have an equivalent in every country"
+    admin2: String
+    "State or equivalent . Each country has it's own Administrative structure. AREANAME1 may not have an equivalent in every country"
+    admin1: String
+    "Abbreviation for the state or equivalent where the business is located. State abbreviation is only available in certain countries"
+    admin1ShortName: String
+    "Parsed house number"
+    addressNumber: String
+    "Parsed street name"
+    streetName: String
+    "Postal code where the business is physically located"
+    postalCode: String
+    "A formatted address is an input address in a uniformly standard format as described by a set of attributes including HOUSENUMBER, STREETNAME, ADD_NUMBER, AREANAME3 and POSTCODE"
+    formattedAddress: String
+    "Address in a uniformly standard format including ADD_NUMBER and STREETNAME"
+    addressLine1: String
+    "Address in a uniformly standard format including AREANAME3 and POSTCODE"
+    addressLine2: String
+    "X value for point"
+    longitude: Float
+    "Y value for point"
+    latitude: Float
+    "Results from geocoding (if applicable) indicates the success or failure of the geocoding operation as well as conveys information about the quality of the match (Each character of the georesult code indicates the level of precision of each address component matched)."
+    georesult: ExtendedDetails
+    "Precisely geocoded confidence value (estimate of the correctness of the latitude and longitude assigned to a place)"
+    georesultConfidence: ExtendedDetails
+    "International dialing code required to connect to the telephone or facsimile number, when dialing internationally"
+    countryCallingCode: String
+    "Primary voice telephone number for the business with no formatting or punctuation (This string contains all telecommunication number components [area code, exchange, number])."
+    phone: String
+    "Primary facsimile number for the business with no formatting or punctuation (This string contains all telecommunication number components [area code, exchange, number])."
+    fax: String
+    "Email address of the business"
+    email: String
+    "URL (Uniform Resource Locator) address of the business. URL availability may depend on nature of the business."
+    web: String
+    "Indicator of twenty-four hour opening"
+    open24Hours: ExtendedDetails
+    "Description of the operations or activities of the business, which relates to the primary four-digit 1987 US SIC"
+    lineOfBusiness: String
+    "US 1987 Standard Industrial Classification (SIC) code which represents the primary operations of the business"
+    sic1: String
+    "US 1987 Standard Industrial Classification code for the second line of business operations as ranked by percent of sales / revenue"
+    sic2: String
+    "An 8-digit Standard Industrial Classification code identifying a line of operations for a business at the most specific level."
+    sic8: String
+    "8 Digit SIC description identifying a line of operations for a business at the most specific level."
+    sic8Description: String
+    "The Alternative Industry code will contain an alternative classification system to SIC where available. In the USA this will represent a 6 digit NAICS code. It is only available in certain countries. Please refer to Local Activity Code Description Table in Appendices section for detailed information."
+    altIndustryCode: ExtendedDetails
+    "Precisely POI classification."
+    miCode: String
+    "Level1 POI category"
+    tradeDivision: String
+    "Level2 POI category"
+    groupName: String
+    "Level3 POI category"
+    mainClass: String
+    "Level4 POI category"
+    subClass: String
+}
+
+""" Place Information: """
+type Place {
+    "Unique numeric identifier. This field has been superseded by the POIID but has been retained for legacy customers."
+    PBID: BigInteger
+    "Unique ID for each record in the product."
+    pointOfInterestID: String
+    "Unique identifier for the address record. Not available in all countries."
+    preciselyID: String
+    "PBKEY parent address record, if applicable. Identifies the parent building for secondary addresses. Not available in all countries."
+    parentPreciselyID: String
+    "Primary/Registered name of the business"
+    businessName: String
+    "Precisely standardized brand name used by the business. BRANDNAME is only populated for certain countries and brands. Please refer to the Product Metrics for coverage information."
+    brandName: String
+    "Trading style name/brand name used by a business"
+    tradeName: String
+    "Franchise name"
+    franchiseName: String
+    "Three-character ISO code of the country"
+    countryIsoAlpha3Code: String
+    "Locality information via Precisely Spectrum Technology Platform"
+    localityName: String
+    "Name of the city where the business is physically located"
+    city: String
+    "District name or equivalent. Each country has it's own Administrative structure. AREANAME2 may not have an equivalent in every country"
+    admin2: String
+    "State or equivalent . Each country has it's own Administrative structure. AREANAME1 may not have an equivalent in every country"
+    admin1: String
+    "Abbreviation for the state or equivalent where the business is located. State abbreviation is only available in certain countries"
+    admin1ShortName: String
+    "Parsed house number"
+    addressNumber: String
+    "Parsed street name"
+    streetName: String
+    "Postal code where the business is physically located"
+    postalCode: String
+    "A formatted address is an input address in a uniformly standard format as described by a set of attributes including HOUSENUMBER, STREETNAME, ADD_NUMBER, AREANAME3 and POSTCODE"
+    formattedAddress: String
+    "Address in a uniformly standard format including ADD_NUMBER and STREETNAME"
+    addressLine1: String
+    "Address in a uniformly standard format including AREANAME3 and POSTCODE"
+    addressLine2: String
+    "X value for point"
+    longitude: Float
+    "Y value for point"
+    latitude: Float
+    "Results from geocoding (if applicable) indicates the success or failure of the geocoding operation as well as conveys information about the quality of the match (Each character of the georesult code indicates the level of precision of each address component matched)."
+    georesult: ExtendedDetails
+    "Precisely geocoded confidence value (estimate of the correctness of the latitude and longitude assigned to a place)"
+    georesultConfidence: ExtendedDetails
+    "International dialing code required to connect to the telephone or facsimile number, when dialing internationally"
+    countryCallingCode: String
+    "Primary voice telephone number for the business with no formatting or punctuation (This string contains all telecommunication number components [area code, exchange, number])."
+    phone: String
+    "Primary facsimile number for the business with no formatting or punctuation (This string contains all telecommunication number components [area code, exchange, number])."
+    fax: String
+    "Email address of the business"
+    email: String
+    "URL (Uniform Resource Locator) address of the business. URL availability may depend on nature of the business."
+    web: String
+    "Indicator of twenty-four hour opening"
+    open24Hours: ExtendedDetails
+    "Description of the operations or activities of the business, which relates to the primary four-digit 1987 US SIC"
+    lineOfBusiness: String
+    "US 1987 Standard Industrial Classification (SIC) code which represents the primary operations of the business"
+    sic1: String
+    "US 1987 Standard Industrial Classification code for the second line of business operations as ranked by percent of sales / revenue"
+    sic2: String
+    "An 8-digit Standard Industrial Classification code identifying a line of operations for a business at the most specific level."
+    sic8: String
+    "8 Digit SIC description identifying a line of operations for a business at the most specific level."
+    sic8Description: String
+    "The Alternative Industry code will contain an alternative classification system to SIC where available. In the USA this will represent a 6 digit NAICS code. It is only available in certain countries. Please refer to Local Activity Code Description Table in Appendices section for detailed information."
+    altIndustryCode: ExtendedDetails
+    "Precisely POI classification."
+    miCode: String
+    "Level1 POI category"
+    tradeDivision: String
+    "Level2 POI category"
+    groupName: String
+    "Level3 POI category"
+    mainClass: String
+    "Level4 POI category"
+    subClass: String
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    replacementCost(pageNumber: Int, pageSize: Int): ReplacementCostPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    historicalSales(relationshipType: [Int], pageNumber: Int, pageSize: Int, beforeContractDate: String, afterContractDate: String): HistoricalSalesPage
+}
+
+""" Serviceability Information: """
+type Serviceability {
+    "ServiceabilityID - Unique ID for each record in the product"
+    serviceabilityID: String
+    "PreciselyID, unique ID for an addressable location"
+    preciselyID: String
+    "USPS residential/business indicator. Refer to Field Value Key tab."
+    residentialBusinessIndicator: ExtendedDetails
+    "A serviceable address is an address with an associated building or an address with a P05 designation in Address Fabric. Values for this field are YES or NULL."
+    serviceableAddress: String
+    "Standardized land use values from county. Refer to Field Value Key tab."
+    standardizedLandUseValues: ExtendedDetails
+    "Designates the record as either a parent address or a child address. Refer to Field Value Key tab."
+    genealogy: ExtendedDetails
+    "Count of children for a parent address, or count of siblings for a child address."
+    genealogyCount: String
+    "Building designation (applies only to parent addresses). Refer to Field Value Key tab."
+    buildingDesignation: ExtendedDetails
+}
+
+""" Flood Risk Information: """
+type FloodRisk {
+    "Unique ID for addressable location"
+    preciselyID: String
+    "Unique identifier for flood polygon"
+    floodID: Int
+    "FEMA Map panel identifier"
+    femaMapPanelIdentifier: String
+    "Flood zone map type"
+    floodZoneMapType: String
+    "State FIPS code"
+    stateFIPS: String
+    "Flood zone with base flood elevation (BFE_ELEV) or additional information"
+    floodZoneBaseFloodElevationFeet: String
+    "Flood zone"
+    floodZone: String
+    "Additional information"
+    additionalInformation: String
+    "Base flood elevation (BFE), in feet"
+    baseFloodElevationFeet: String
+    "Community number"
+    communityNumber: String
+    "Community status in the National Flood Insurance Program (NFIP)"
+    communityStatus: String
+    "Map effective date. "
+    mapEffectiveDate: String
+    "Letter of Map Revision date."
+    letterOfMapRevisionDate: String
+    "Letter of Map Revision case number"
+    letterOfMapRevisionCaseNumber: String
+    "Initial date of Flood Hazard Boundary Map"
+    floodHazardBoundaryMapInitialDate: LocalDate
+    "Initial date of Flood Insurance Rate Map"
+    floodInsuranceRateMapInitialDate: LocalDate
+    "Point elevation of the address location"
+    addressLocationElevationFeet: Int
+    "Distance to 100-year flood zone expressed in feet. Distance  not calculated for locations more than 1 mile from a 100 year flood zone and will show a value of -999999.0"
+    year100FloodZoneDistanceFeet: Int
+    "Distance to SHX or B flood zone expressed in feet. Distance not calculated for locations more than 1 mile from a SHX (B) flood zone and will show a value of -999999.0"
+    year500FloodZoneDistanceFeet: Int
+    "List of elevation values at 250 foot intervals from the address location to the closest water body. Calculated only for locations within 1 mile of a water body. Locations more than 1 mile away from a water body will show -999999.0"
+    elevationProfileToClosestWaterbodyFeet: String
+    "Distance in feet to the nearest water body used for the elevation profile calculation"
+    distanceToNearestWaterbodyFeet: Int
+    "Name of the closest body of water"
+    nameOfNearestWaterbody: String
+    "GeoJSON Polygon geometry"
+    geometry: GeoJSON
+    wkt: String
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int): BuildingPage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int): PlacePage
+}
+
+""" PropertyFireRisk Information"""
+type PropertyFireRisk{
+    "Unique ID for addressable location"
+    preciselyID: String
+    "Incorporated place ID. Value will be NULL if address is located in an unincorporated place"
+    incorporatedPlaceCode: String
+    "Incorporated place name. Value will be NULL if address is located in an unincorporated place"
+    incorporatedPlaceName: String
+    "Fire department ID of closest fire station"
+    firestation1DepartmentID: Int
+    "Department type of closest fire station"
+    firestation1DepartmentType: String
+    "Station ID of closest fire station"
+    firestation1ID: Int
+    "Driving time in minutes to the closest fire station during peak AM time"
+    firestation1DrivetimeAMPeakMinutes: Float
+    "Driving time in minutes to the closest fire station during peak PM time"
+    firestation1DrivetimePMPeakMinutes: Float
+    "Driving time in minutes to the closest fire station during off-peak time "
+    firestation1DrivetimeOffPeakMinutes: Float
+    "Driving time in minutes to the closest fire station at night"
+    firestation1DrivetimeNightMinutes: Float
+    "Distance in miles from the closest fire station"
+    firestation1DriveDistanceMiles: Float
+    "Fire department ID of second-closest fire station"
+    firestation2DepartmentID: Int
+    "Department type of second-closest fire station"
+    firestation2DepartmentType: String
+    "Station ID of second-closest fire station"
+    firestation2ID: Int
+    "Driving time in minutes to second-closest fire station during peak AM time"
+    firestation2DrivetimeAMPeakMinutes: Float
+    "Driving time in minutes to second-closest fire station during peak PM time "
+    firestation2DrivetimePMPeakMinutes: Float
+    "Driving time in minutes to second-closest fire station during off-peak time "
+    firestation2DrivetimeOffPeakMinutes: Float
+    "Driving time in minutes to second-closest fire station at night"
+    firestation2DrivetimeNightMinutes: Float
+    "Distance in miles from second-closest fire station"
+    firestation2DriveDistanceMiles: Float
+    "Department ID of third-closest fire station"
+    firestation3DepartmentID: Int
+    "Department type of third-closest fire station"
+    firestation3DepartmentType: String
+    "Station ID of third-closest fire station"
+    firestation3ID: Int
+    "Driving time in minutes from third-closest fire station during peak AM time"
+    firestation3DrivetimeAMPeakMinutes: Float
+    "Driving time in minutes from third-closest fire station during peak PM time "
+    firestation3DrivetimePMPeakMinutes: Float
+    "Driving time in minutes from third-closest fire station during off-peak time "
+    firestation3DrivetimeOffPeakMinutes: Float
+    "Driving time in minutes from third-closest fire station at night"
+    firestation3DrivetimeNightMinutes: Float
+    "Distance in miles to third-closest fire station"
+    firestation3DriveDistanceMiles: Float
+    "Distance in feet between location and nearest body of water. Value will be -99999 if the nearest water body is more than 5 km away"
+    nearestWaterBodyDistanceFeet: Int
+}
+
+""" CoastalRisk Information"""
+type CoastalRisk {
+    "Unique ID for addressable location"
+    preciselyID: String
+    "Name of water boundary"
+    waterbodyName: String
+    "Federal Information Process Standard (FIPS) code identifying the county in which the water feature is located"
+    nearestWaterbodyCounty: String
+    "State abbreviation"
+    nearestWaterbodyState: String
+    "Water feature type"
+    nearestWaterbodyType: ExtendedDetails
+    "Name of adjacent water boundary"
+    nearestWaterbodyAdjacentName: String
+    "Water feature type of adjacent water boundary"
+    nearestWaterbodyAdjacentType: Int
+    "Distance to nearest coastal body of water, in feet. Not calculated for locations more than 500 miles away (value of -999999)"
+    distanceToNearestCoastFeet: Int
+    "Description of windpool region"
+    windpoolDescription: String
+    "2016 Risk Category I minimum windspeed"
+    category1MinSpeedMPH: Int @deprecated(reason: "Use historicalCat1MinSpeedMPH instead")
+    "2016 Risk Category I maximum windspeed"
+    category1MaxSpeedMPH: Int @deprecated(reason: "Use historicalCat1MaxSpeedMPH instead")
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2016 Category I inputs. No value is returned if point is outside polygon"
+    category1WindDebris: String @deprecated(reason: "Use historicalCat1WindDebris instead")
+    "2016 Risk Category II minimum windspeed"
+    category2MinSpeedMPH: Int @deprecated(reason: "Use historicalCat2MinSpeedMPH instead")
+    "2016 Risk Category II maximum windspeed"
+    category2MaxSpeedMPH: Int @deprecated(reason: "Use historicalCat2MaxSpeedMPH instead")
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2016 Category II inputs. No value is returned if point is outside polygon"
+    category2WindDebris: String @deprecated(reason: "Use historicalCat2WindDebris instead")
+    "2016 Risk Category III minimum windspeed"
+    category3MinSpeedMPH: Int @deprecated(reason: "Use historicalCat3MinSpeedMPH instead")
+    "2016 Risk Category III maximum windspeed"
+    category3MaxSpeedMPH: Int @deprecated(reason: "Use historicalCat3MaxSpeedMPH instead")
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2016 Category III inputs. No value is returned if point is outside polygon"
+    category3WindDebris: String @deprecated(reason: "Use historicalCat3WindDebris instead")
+    "2016 Risk Category IV minimum windspeed"
+    category4MinSpeedMPH: Int @deprecated(reason: "Use historicalCat4MinSpeedMPH instead")
+    "2016 Risk Category IV maximum windspeed"
+    category4MaxSpeedMPH: Int @deprecated(reason: "Use historicalCat4MaxSpeedMPH instead")
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2016 Category IV inputs. No value is returned if point is outside polygon"
+    category4WindDebris: String @deprecated(reason: "Use historicalCat4WindDebris instead")
+    "2022 Risk Category I minimum windspeed"
+    category1MinSpeedMPHRec: Int @deprecated(reason: "Use recordedCat1MinSpeedMPH instead")
+    "2022 Risk Category I maximum windspeed"
+    category1MaxSpeedMPHRec: Int @deprecated(reason: "Use recordedCat1MaxSpeedMPH instead")
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2022 Category I inputs. No value is returned if point is outside polygon"
+    category1WindDebrisRec: String @deprecated(reason: "Use recordedCat1WindDebris instead")
+    "2022 Risk Category II minimum windspeed"
+    category2MinSpeedMPHRec: Int @deprecated(reason: "Use recordedCat2MinSpeedMPH instead")
+    "2022 Risk Category II maximum windspeed"
+    category2MaxSpeedMPHRec: Int @deprecated(reason: "Use recordedCat2MaxSpeedMPH instead")
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2022 Category II inputs. No value is returned if point is outside polygon"
+    category2WindDebrisRec: String @deprecated(reason: "Use recordedCat2WindDebris instead")
+    "2022 Risk Category III minimum windspeed"
+    category3MinSpeedMPHRec: Int @deprecated(reason: "Use recordedCat3MinSpeedMPH instead")
+    "2022 Risk Category III maximum windspeed"
+    category3MaxSpeedMPHRec: Int @deprecated(reason: "Use recordedCat3MaxSpeedMPH instead")
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2022 Category III inputs. No value is returned if point is outside polygon"
+    category3WindDebrisRec: String @deprecated(reason: "Use recordedCat3WindDebris instead")
+    "2022 Risk Category IV minimum windspeed"
+    category4MinSpeedMPHRec: Int @deprecated(reason: "Use recordedCat4MinSpeedMPH instead")
+    "2022 Risk Category IV maximum windspeed"
+    category4MaxSpeedMPHRec: Int @deprecated(reason: "Use recordedCat4MaxSpeedMPH instead")
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2022 Category IV inputs. No value is returned if point is outside polygon"
+    category4WindDebrisRec: String @deprecated(reason: "Use recordedCat4WindDebris instead")
+    "2016 Risk Category I minimum windspeed"
+    historicalCat1MinSpeedMPH: Int
+    "2016 Risk Category I maximum windspeed"
+    historicalCat1MaxSpeedMPH: Int
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2016 Category I inputs. No value is returned if point is outside polygon"
+    historicalCat1WindDebris: String
+    "2016 Risk Category II minimum windspeed"
+    historicalCat2MinSpeedMPH: Int
+    "2016 Risk Category II maximum windspeed"
+    historicalCat2MaxSpeedMPH: Int
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2016 Category II inputs. No value is returned if point is outside polygon"
+    historicalCat2WindDebris: String
+    "2016 Risk Category III minimum windspeed"
+    historicalCat3MinSpeedMPH: Int
+    "2016 Risk Category III maximum windspeed"
+    historicalCat3MaxSpeedMPH: Int
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2016 Category III inputs. No value is returned if point is outside polygon"
+    historicalCat3WindDebris: String
+    "2016 Risk Category IV minimum windspeed"
+    historicalCat4MinSpeedMPH: Int
+    "2016 Risk Category IV maximum windspeed"
+    historicalCat4MaxSpeedMPH: Int
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2016 Category IV inputs. No value is returned if point is outside polygon"
+    historicalCat4WindDebris: String
+    "2022 Risk Category I minimum windspeed"
+    recordedCat1MinSpeedMPH: Int
+    "2022 Risk Category I maximum windspeed"
+    recordedCat1MaxSpeedMPH: Int
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2022 Category I inputs. No value is returned if point is outside polygon"
+    recordedCat1WindDebris: String
+    "2022 Risk Category II minimum windspeed"
+    recordedCat2MinSpeedMPH: Int
+    "2022 Risk Category II maximum windspeed"
+    recordedCat2MaxSpeedMPH: Int
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2022 Category II inputs. No value is returned if point is outside polygon"
+    recordedCat2WindDebris: String
+    "2022 Risk Category III minimum windspeed"
+    recordedCat3MinSpeedMPH: Int
+    "2022 Risk Category III maximum windspeed"
+    recordedCat3MaxSpeedMPH: Int
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2022 Category III inputs. No value is returned if point is outside polygon"
+    recordedCat3WindDebris: String
+    "2022 Risk Category IV minimum windspeed"
+    recordedCat4MinSpeedMPH: Int
+    "2022 Risk Category IV maximum windspeed"
+    recordedCat4MaxSpeedMPH: Int
+    "Returns description of International Building Code windborne debris region definition for point in polygon, based on 2022 Category IV inputs. No value is returned if point is outside polygon"
+    recordedCat4WindDebris: String
+    addresses: AddressPage
+    parcels: ParcelPage
+    buildings: BuildingPage
+    places: PlacePage
+}
+
+"""  EarthRisk Information """
+type EarthRisk{
+    "Unique ID for addressable location"
+    preciselyID: String
+    "Count of R0 events falling within the 10 km X 10 km grid cell to which PBKEY belongs"
+    countOfEarthquakeMagnitude0Events: Int
+    "Count of R1 events falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEarthquakeMagnitude1Events: Int
+    "Count of R2 events falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEarthquakeMagnitude2Events: Int
+    "Count of R3 events falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEarthquakeMagnitude3Events: Int
+    "Count of R4 events falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEarthquakeMagnitude4Events: Int
+    "Count of R5 events falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEarthquakeMagnitude5Events: Int
+    "Count of R6 events falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEarthquakeMagnitude6Events: Int
+    "Count of R7 events falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEarthquakeMagnitude7Events: Int
+    "Count of events > R0 falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEventsEarthquakeMagnitude0: Int
+    "Count of events > R1 falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEventsEarthquakeMagnitude1: Int
+    "Count of events > R2 falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEventsEarthquakeMagnitude2: Int
+    "Count of events > R3 falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEventsEarthquakeMagnitude3: Int
+    "Count of events > R4 falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEventsEarthquakeMagnitude4: Int
+    "Count of events > R5 falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEventsEarthquakeMagnitude5: Int
+    "Count of events > R6 falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEventsEarthquakeMagnitude6: Int
+    "Count of events > R7 falling within the 10 km X 10 km grid cell associated with the value of PBKEY"
+    countOfEventsEarthquakeMagnitude7: Int
+    "Fault name"
+    nameOfNearestFault: String
+    "Distance to closest fault line, in miles (up to 5 decimal places precision). Not returned for locations more than 500 miles away from nearest fault and will show a value of -999999"
+    distanceToNearestFaultMiles: Float
+    "Amount of offset divided by time interval, normalized to millimeters per year (MM/YR)"
+    offsetFeet: String
+    "Fault type based on fault location"
+    faultType: String
+    "Four-character code with the first two characters indicating the fault and the second two characters describing slip direction"
+    faultSlipDirectionCode: ExtendedDetails @deprecated(reason: "This field no longer exists in the source data")
+    "Age of fault, in years"
+    faultAge: String
+    "Fault’s angle of dip and the relative direction of movement across the fault"
+    faultAngle: String
+    "General direction of fault dip (i.e. the angle at which the fault is inclined from the horizontal plane)"
+    faultDipDirection: String
+    "Probable Maximum Loss Zone grade. Currently only available for the state of California"
+    pmlZoneGrade: String
+    "Modified NEHRP classification"
+    nehrpClassification: ExtendedDetails
+    "Numeric value representing the NEHRP classification"
+    nehrpCode: ExtendedDetails
+    "Numeric value representing distance to New Madrid Fault (in miles). Distance not returned for locations more than 300 miles away from nearest fault and will show a value of -999999"
+    newMadridFaultDistanceMiles: Float
+}
+
+""" WildFireRisk Information"""
+type WildfireRisk {
+    "Unique ID for addressable location"
+    preciselyID: String
+    "Unique geometry identifier. 12-character code indicating grid block, class, and serial number"
+    geometryID: String
+    "Two-character state abbreviation"
+    stateAbbreviation: String
+    "Geography ID. 15-digit ID from TIGER Block (state FIPS, county FIPS, census tract, block group, and block)"
+    blockFIPS: String
+    "Geometry type"
+    geometryType: ExtendedDetails @deprecated(reason: "Use landscapeClassification instead")
+    "Landscape classification"
+    landscapeClassification: ExtendedDetails
+    "Aggregation model"
+    aggregationModel: ExtendedDetails
+    "A descriptive rating that assigns overall risk to one of 5 classes"
+    riskDescription: ExtremeDetailsString
+    "0-50 (low-high) rating of overall risk. A value of 0 indicates minimal likely exposure."
+    overallRiskRanking: ExtremeDetails
+    "Composite 0-50 (low-high) severity rating based on INTENSITY, CROWN_FIRE, WIND_SPD, and EMBER_CAST values. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    severityRating: ExtremeDetails
+    "Composite 0-50 (low-high) frequency rating based on BURN_PROB, HIST_PERIM, PROB_IGNIT, and LINE_DIST values. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    frequencyRating: ExtremeDetails
+    "Composite 0-50 (low-high) community rating based on STRUCTURE, W_ALIGN_RD, ACC_EGRESS, and VEG_COVER values. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    communityRating: ExtremeDetails
+    "Composite 0-50 (low-high) damage rating based on HIST_LOSS and I_AND_D values. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    damageRating: ExtremeDetails
+    "Composite 0-50 (low-high) mitigation rating based on F_STN_DIST, WATER_DIST, TOPO_POS, and BURNABLE values. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    mitigationRating: ExtremeDetails
+    urbanConflagrationRating: ExtremeDetails
+    "0-50 (low-high) rating representing predicted fireline intensity. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    intensityRating: ExtremeDetails
+    "0-50 (low-high) rating of the percent of areas with crown fire within 1/2-mile. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    crownFireRating: ExtremeDetails
+    "0-50 (low-high) rating of relative wind speed. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    windSpeedRating: ExtremeDetails
+    "0-50 (low-high) rating of the relative magnitude of embers being cast. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    emberCastMagnitudeRating: ExtremeDetails
+    "0-50 (low-high) rating of FSim burn probability. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    burnProbabilityRating: ExtremeDetails
+    "0-50 (low-high) rating of the number of historic fire perimeters. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    historicFirePerimeterRating: ExtremeDetails
+    "0-50 (low-high) rating of the probability of an ember igniting. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    emberIgniteProbabilityRating: ExtremeDetails
+    "0-50 (low-high) rating of the distance to the nearest electrical transmission line. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    powerLineDistanceRating: ExtremeDetails
+    "0-50 (low-high) rating of the structure density in Wildland/Intermix areas, and the distance to the nearest neighboring structure in Interface areas. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    structureDensityRating: ExtremeDetails
+    "0-50 (low-high) rating of wind-aligned roads. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    windAlignedRoadsRating: ExtremeDetails
+    "0-50 (low-high) rating of the ratio of address points to road distance. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    addressPointToRoadDistanceRating: ExtremeDetails
+    "0-50 (low-high) rating of vegetation cover. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    vegetationCoverRating: ExtremeDetails
+    "0-50 (low-high) rating of the number of fires with home losses. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    historicalLossRating: ExtremeDetails
+    "0-50 (low-high) rating of the amount of insect- and/or disease-damaged vegetation. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    insectDiseaseVegetationRating: ExtremeDetails
+    "0-50 (low-high) rating of the distance to the nearest fire station. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    nearestFirestationDistanceRating: ExtremeDetails
+    "0-50 (low-high) rating of the distance to the nearest available source of water that could be used during suppression efforts. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    nearestWaterbodyDistanceRating: ExtremeDetails
+    "0-50 (low-high) rating of topographic situation (valley bottom, ridge, mid-slope, etc.) A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    topographicRating: ExtremeDetails
+    "0-50 (low-high) rating of the percent of burnable land. A value of 0 indicates minimal likely exposure. -9999 indicates no data or not applicable."
+    burnableLandRating: ExtremeDetails
+    structureThreat: ExtremeDetails
+    houseToHouseThreat: ExtremeDetails
+    "Unique identifier value"
+    uniqueIdentifier: Int
+    "Calculated acreage inside the fire perimeter"
+    firePerimeterAcres: Float
+    "Agency responsible for managing the fire"
+    firePerimeterAgency: String
+    "Year the fire started"
+    firePerimeterYear: String
+    "Name of the fire"
+    firePerimeterName: String
+    "Date on which ignition occurred"
+    firePerimeterDate: LocalDate
+    "Distance to wildland urban interface"
+    distanceToWildlandUrbanInterfaceFeet: Float
+    distanceToExtremeRisk: ExtremeDetailsFloat
+    "Distance to the closest High RISKDESC value"
+    distanceToHighRiskFeet: ExtremeDetailsFloat
+    "Distance to the closest Very High RISKDESC value"
+    distanceToVeryHighRiskFeet: ExtremeDetailsFloat
+    "GeoJSON Polygon geometry"
+    geometry: GeoJSON
+    wkt: String
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int): BuildingPage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int): PlacePage
+}
+
+""" HistoricalWeatherRisk Information"""
+type HistoricalWeatherRisk {
+    "Unique ID for addressable location"
+    preciselyID: String
+    "Count of hail events > H5 falling within the US macro hail range associated with the location identified by PBKEY"
+    countOfHailEventsH5: Int
+    "Range of hail events > H5 falling within the US macro hail range associated with the location identified by PBKEY"
+    rangeOfHailEventsH5: String
+    "Verbal description of hail risk level"
+    hailRiskLevel: String
+    "Count of tornado events > F2 falling within the US macro tornado range associated with the location identified by PBKEY"
+    countOfTornadoEventsF2: Int
+    "Range of tornado events > F2 falling within the US macro tornado range associated with the location identified by PBKEY"
+    rangeOfTornadoEventsF2: String
+    "Verbal description of tornado risk level."
+    tornadoRiskLevel: String
+    "Count of hurricane events falling within the US macro hurricane range associated with the location identified by PBKEY"
+    countOfHurricaneEvents: Int
+    "Range of hurricane events falling within the US macro hurricane range associated with the location identified by PBKEY "
+    rangeOfHurricaneEvents: String
+    "Count of wind events > W9 falling within the US macro wind range associated with the location identified by PBKEY"
+    countOfWindEventsW9: Int
+    "Range of wind events > W9 falling within the US macro wind range associated with the location identified by PBKEY "
+    rangeOfWindEventsW9: String
+    "Verbal description of wind risk level"
+    windRiskLevel: String
+}
+
+""" Demographics PsyteGeodemographics Information """
+type PsyteGeodemographics{
+    "Census Block"
+    censusBlock: String
+    "Census Block Group (2022 TIGER/Line vintage)"
+    censusBlockGroup: String
+    "Population Estimate"
+    censusBlockPopulation: Int
+    "Households Estimate"
+    censusBlockHouseholds: Int
+    "PSYTE US Group Code"
+    PSYTEGroupCode: String
+    "PSYTE US Category Code"
+    PSYTECategoryCode: String
+    "PSYTE US Segment Code"
+    PSYTESegmentCode: ExtendedDetails
+    "Household Income Drill-Down Variable"
+    householdIncomeVariable: ExtendedDetails
+    "Property Value Drill-Down Variable"
+    propertyValueVariable: ExtendedDetails
+    "Property Tenure Drill-Down Variable"
+    propertyTenureVariable: ExtendedDetails
+    "Property Type Drill-Down Variable"
+    propertyTypeVariable: ExtendedDetails
+    "Urban Rural Drill-Down Variable"
+    urbanRuralVariable: ExtendedDetails
+    "Adult Age Drill-Down Variable"
+    adultAgeVariable: ExtendedDetails
+    "Household Composition Drill-Down Variable"
+    householdCompositionVariable: ExtendedDetails
+}
+
+type CrimeIndex {
+    "Block Group code (Census 2020 / TIGER/Line 2023)."
+    blockGroupCode: String
+    "Composite index for national comparison based on all crime types."
+    compositeIndexNational: Int
+    "Violent crime – index for national comparison."
+    violentCrimeIndexNational: Int
+    "Robbery – index for national comparison. The taking or attempting to take anything of value from the care, custody, or control of a person or persons by force or threat of force or violence and/or by putting the victim in fear."
+    robberyIndexNational: Int
+    "Rape - index for national comparison. Penetration, no matter how slight, of the vagina or anus with any body part or object, or oral penetration by a sex organ of another person, without the consent of the victim."
+    rapeIndexNational: Int
+    "Aggravated assault - index for national comparison. An unlawful attack by one person upon another for the purpose of inflicting severe or aggravated bodily injury."
+    aggravatedAssaultIndexNational: Int
+    "Murder - index for national comparison. The willful (non-negligent) killing of one human being by another."
+    murderIndexNational: Int
+    "Property crime - index for national comparison."
+    propertyCrimeIndexNational: Int
+    "Arson - index for national comparison. Any willful or malicious burning or attempting to burn, with or without intent to defraud, a dwelling house, public building, motor vehicle or aircraft, personal property of another, and other such cases."
+    arsonIndexNational: Int
+    "Burglary - index for national comparison. The unlawful entry of a structure to commit a felony or theft. To classify an offense as a burglary, the use of force to gain entry need not have occurred."
+    burglaryIndexNational: Int
+    "Motor vehicle theft - index for national comparison. Motor vehicle theft is defined as the theft or attempted theft of a motor vehicle."
+    motorVehicleTheftIndexNational: Int
+    "Larceny-theft - index for national comparison. The unlawful taking, carrying, leading, or riding away of property from the possession or constructive possession of another."
+    larcenyTheftIndexNational: Int
+    "Composite crime category - lowest / low / below average / above average / high / highest."
+    compositeCrimeCategory: ExtendedDetails
+    "Violent crime category - lowest / low / below average / above average / high / highest."
+    violentCrimeCategory: ExtendedDetails
+    "Robbery category - lowest / low / below average / above average / high / highest."
+    robberyCategory: ExtendedDetails
+    "Rape category - lowest / low / below average / above average / high / highest."
+    rapeCategory: ExtendedDetails
+    "Aggravated assault category - lowest / low / below average / above average / high / highest."
+    aggravatedAssaultCategory: ExtendedDetails
+    "Murder category - lowest / low / below average / above average / high / highest."
+    murderCategory: ExtendedDetails
+    "Property crime category - lowest / low / below average / above average / high / highest."
+    propertyCrimeCategory: ExtendedDetails
+    "Arson category - lowest / low / below average / above average / high / highest."
+    arsonCategory: ExtendedDetails
+    "Burglary category - lowest / low / below average / above average / high / highest."
+    burglaryCategory: ExtendedDetails
+    "Motor vehicle theft category - lowest / low / below average / above average / high / highest."
+    motorVehicleTheftCategory: ExtendedDetails
+    "Larceny-theft category - lowest / low / below average / above average / high / highest."
+    larcenyTheftCategory: ExtendedDetails
+    "Composite index for within state comparison based on all crime types."
+    compositeIndexState: Int
+    "Violent crime – index for within state comparison."
+    violentCrimeIndexState: Int
+    "Robbery – index for within state comparison. The taking or attempting to take anything of value from the care, custody, or control of a person or persons by force or threat of force or violence and/or by putting the victim in fear."
+    robberyIndexState: Int
+    "Rape - index for within state comparison. Penetration, no matter how slight, of the vagina or anus with any body part or object, or oral penetration by a sex organ of another person, without the consent of the victim."
+    rapeIndexState: Int
+    "Aggravated assault - index for within state comparison. An unlawful attack by one person upon another for the purpose of inflicting severe or aggravated bodily injury."
+    aggravatedAssaultIndexState: Int
+    "Murder - index for within state comparison. The willful (non-negligent) killing of one human being by another."
+    murderIndexState: Int
+    "Property crime - index for within state comparison."
+    propertyCrimeIndexState: Int
+    "Arson - index for within state comparison. Any willful or malicious burning or attempting to burn, with or without intent to defraud, a dwelling house, public building, motor vehicle or aircraft, personal property of another, and other such cases."
+    arsonIndexState: Int
+    "Burglary - index for within state comparison. The unlawful entry of a structure to commit a felony or theft. To classify an offense as a burglary, the use of force to gain entry need not have occurred."
+    burglaryIndexState: Int
+    "Motor vehicle theft - index for within state comparison. Motor vehicle theft is defined as the theft or attempted theft of a motor vehicle."
+    motorVehicleTheftIndexState: Int
+    "Larceny-theft - index for within state comparison. The unlawful taking, carrying, leading, or riding away of property from the possession or constructive possession of another."
+    larcenyTheftIndexState: Int
+}
+
+type GroundView{
+    "2023 Geographic Code"
+    censusBlockGroup: String
+    "2023 Geographic Land Area (square miles)"
+    censusBlockGroupArea: Float
+    "2023 Total Population"
+    censusBlockGroupPopulation: Int
+    "2028 Total Population"
+    censusBlockGroupPopulationForecast5Y: Int
+    "2023 % Total population: Under 5 years"
+    percentPopulationUnder5yearsPercent: BigDecimal
+    "2023 % Total population: 5 to 9 years"
+    percentPopulation5to9yearsPercent: BigDecimal
+    "2023 % Total population: 10 to 14 years"
+    percentPopulation10to14yearsPercent: BigDecimal
+    "2023 % Total population: 15 to 19 years"
+    percentPopulation15to19yearsPercent: BigDecimal
+    "2023 % Total population: 20 to 24 years"
+    percentPopulation20to24yearsPercent: BigDecimal
+    "2023 % Total population: 25 to 29 years"
+    percentPopulation25to29yearsPercent: BigDecimal
+    "2023 % Total population: 30 to 34 years"
+    percentPopulation30to34yearsPercent: BigDecimal
+    "2023 % Total population: 35 to 39 years"
+    percentPopulation35to39yearsPercent: BigDecimal
+    "2023 % Total population: 40 to 44 years"
+    percentPopulation40to44yearsPercent: BigDecimal
+    "2023 % Total population: 45 to 49 years"
+    percentPopulation45to49yearsPercent: BigDecimal
+    "2023 % Total population: 50 to 54 years"
+    percentPopulation50to54yearsPercent: BigDecimal
+    "2023 % Total population: 55 to 59 years"
+    percentPopulation55to59yearsPercent: BigDecimal
+    "2023 % Total population: 60 to 64 years"
+    percentPopulation60to64yearsPercent: BigDecimal
+    "2023 % Total population: 65 to 69 years"
+    percentPopulation65to69yearsPercent: BigDecimal
+    "2023 % Total population: 70 to 74 years"
+    percentPopulation70to74yearsPercent: BigDecimal
+    "2023 % Total population: 75 to 79 years"
+    percentPopulation75to79yearsPercent: BigDecimal
+    "2023 % Total population: 80 to 84 years"
+    percentPopulation80to84yearsPercent: BigDecimal
+    "2023 % Total population: 85 years and over"
+    percentPopulation85plusyearsPercent: BigDecimal
+    "2023 % Marital Status: Population 15 years and over - Never married"
+    maritalStatusNeverMarriedPercent: BigDecimal
+    "2023 % Marital Status: Population 15 years and over - Now married"
+    maritalStatusNowMarriedPercent: BigDecimal
+    "2023 % Marital Status: Population 15 years and over - Separated"
+    maritalStatusSeparatedPercent: BigDecimal
+    "2023 % Marital Status: Population 15 years and over - Widowed"
+    maritalStatusWidowedPercent: BigDecimal
+    "2023 % Marital Status: Population 15 years and over - Divorced"
+    maritalStatusDivorcedPercent: BigDecimal
+    "2023 % Workers 16 years and over who work at home"
+    homeWorkers16yearsAndOverPercent: BigDecimal
+    "2023 % Educational Attainment: High school graduate, GED, or alternative"
+    educationHighSchoolGraduatePercent: BigDecimal
+    "2023 % Educational Attainment: Associate's degree"
+    educationAssociatesDegreePercent: BigDecimal
+    "2023 % Educational Attainment: Bachelor's degree"
+    educationBachelorsDegreePercent: BigDecimal
+    "2023 % Educational Attainment: Master's degree"
+    educationMastersDegreePercent: BigDecimal
+    "2023 % Educational Attainment: Professional school degree"
+    educationProfessionalSchoolDegreePercent: BigDecimal
+    "2023 % Educational Attainment: Doctorate degree"
+    educationDoctorateDegreePercent: BigDecimal
+    "2023 % Employment Status: Civilian labor force unemployed"
+    unemployedPercent: BigDecimal
+    "2023 % Industry: Agriculture, forestry, fishing and hunting, and mining"
+    industryAgricultureForestryFishingHuntingMiningPercent: BigDecimal
+    "2023 % Industry: Construction"
+    industryConstructionPercent: BigDecimal
+    "2023 % Industry: Manufacturing"
+    industryManufacturingPercent: BigDecimal
+    "2023 % Industry: Wholesale trade"
+    industryWholesaleTradePercent: BigDecimal
+    "2023 % Industry: Retail trade"
+    industryRetailTradePercent: BigDecimal
+    "2023 % Industry: Transportation and warehousing, and utilities"
+    industryTransportationandUtilitiesPercent: BigDecimal
+    "2023 % Industry: Information"
+    industryInformationPercent: BigDecimal
+    "2023 % Industry: Finance, insurance, real estate, and rental and leasing"
+    industryFinancialActivitiesPercent: BigDecimal
+    "2023 % Industry: Professional, scientific, and management"
+    industryProfessionalScientificManagementPercent: BigDecimal
+    "2023 % Industry: Educational services, health care and social assistance"
+    industryServicePercent: BigDecimal
+    "2023 % Industry: Arts, entertainment, accommodation and food services"
+    industryLeisureandHospitalityPercent: BigDecimal
+    "2023 % Industry: Other services, except public administration"
+    industryOtherServicesPercent: BigDecimal
+    "2023 % Industry: Public administration"
+    industryPublicAdministrationPercent: BigDecimal
+    "2023 % Occupation: White collar"
+    occupationWhiteCollarPercent: BigDecimal
+    "2023 % Occupation: Blue collar"
+    occupationBlueCollarPercent: BigDecimal
+    "2023 Households"
+    censusBlockGroupHouseholds: Int
+    "2028 Households"
+    censusBlockGroupHouseholdsForecast5Y: Int
+    "2023 % Households: 1-person household"
+    households1personPercent: BigDecimal
+    "2023 % Households: 2-person household"
+    households2personPercent: BigDecimal
+    "2023 % Households: 3-person household"
+    households3personPercent: BigDecimal
+    "2023 % Households: 4-person household"
+    households4personPercent: BigDecimal
+    "2023 % Households: 5-person household"
+    households5personPercent: BigDecimal
+    "2023 % Households: 6-person household"
+    households6personPercent: BigDecimal
+    "2023 % Households: 7-or-more-person household"
+    households7plusPersonPercent: BigDecimal
+    "2023 % Owner occupied housing units"
+    ownerOccupiedHousingUnitsPercent: BigDecimal
+    "2023 % Renter occupied housing units"
+    renterOccupiedHousingUnitsPercent: BigDecimal
+    "2023 % Households: 1 vehicle available"
+    households1vehiclePercent: BigDecimal
+    "2023 % Households: 2 vehicles available"
+    households2vehiclesPercent: BigDecimal
+    "2023 % Households: 3 vehicles available"
+    households3vehiclesPercent: BigDecimal
+    "2023 % Households: 4 vehicles available"
+    households4vehiclesPercent: BigDecimal
+    "2023 % Households: 5 or more vehicles available"
+    households5plusVehiclesPercent: BigDecimal
+    "2023 Households: Number of vehicles available - Average"
+    averageVehiclesPerHousehold: BigDecimal
+    "2023 Contract rent: Average"
+    averageRent: BigDecimal
+    "2023 Home value: Average"
+    averageHomeValue: BigDecimal
+    "2023 % Household income: Less than $10,000"
+    householdIncomeUnder10kPercent: BigDecimal
+    "2023 % Household income: $10,000 to $14,999"
+    householdIncome10kto15kPercent: BigDecimal
+    "2023 % Household income: $15,000 to $19,999"
+    householdIncome15kto20kPercent: BigDecimal
+    "2023 % Household income: $20,000 to $24,999"
+    householdIncome20kto25kPercent: BigDecimal
+    "2023 % Household income: $25,000 to $29,999"
+    householdIncome25kto30kPercent: BigDecimal
+    "2023 % Household income: $30,000 to $34,999"
+    householdIncome30kto35kPercent: BigDecimal
+    "2023 % Household income: $35,000 to $39,999"
+    householdIncome35kto40kPercent: BigDecimal
+    "2023 % Household income: $40,000 to $44,999"
+    householdIncome40kto45kPercent: BigDecimal
+    "2023 % Household income: $45,000 to $49,999"
+    householdIncome45kto50kPercent: BigDecimal
+    "2023 % Household income: $50,000 to $59,999"
+    householdIncome50kto60kPercent: BigDecimal
+    "2023 % Household income: $60,000 to $74,999"
+    householdIncome60kto75kPercent: BigDecimal
+    "2023 % Household income: $75,000 to $99,999"
+    householdIncome75kto100kPercent: BigDecimal
+    "2023 % Household income: $100,000 to $124,999"
+    householdIncome100kto125kPercent: BigDecimal
+    "2023 % Household income: $125,000 to $149,999"
+    householdIncome125kto150kPercent: BigDecimal
+    "2023 % Household income: $150,000 to $199,999"
+    householdIncome150kto200kPercent: BigDecimal
+    "2023 % Household income: $200,000 or more"
+    householdIncome200kplusPercent: BigDecimal
+    "2023 Household income: Average"
+    averageHouseholdIncome: BigDecimal
+}
+
+type Neighborhood {
+    "Neighborhood ID"
+    neighborhoodID: String
+    "Neighborhood name"
+    neighborhoodName: String
+    "Overall score (0.0-5.0). Higher score indicates more bike opportunities."
+    bikeScore: String
+    "Overall score (0.0-5.0) Higher score indicates higher degree of driving accessibility."
+    driveScore: String
+    "Overall score (0.0-5.0). Higher scores indicate areas more accessible by mass transit"
+    publicTransitScore: String
+    "Total single family residence (SFR) sales last quarter"
+    singleFamilyResidenceSales: Int
+    "Average SFR sale price"
+    averageSingleFamilyResidencePriceUSD: Int
+    "Average SFR first mortgage"
+    averageSingleFamilyResidenceFirstMortgageUSD: Int
+    "Average SFR loan-to-value ratio (LTV)"
+    averageSingleFamilyResidenceLTV: BigDecimal
+    "Total condominium sales last quarter"
+    condominiumSalesUSD: Int
+    "Average condominium sale price"
+    averageCondominiumPriceUSD: Int
+    "Average condominium first mortgage"
+    averageCondominiumFirstMortgageUSD: Int
+    "Average condominium LTV"
+    averageCondominiumLTV: BigDecimal
+    "Overall trend for residential sales"
+    residentialSalesTrend: ExtendedDetails
+    "Overall trend for residential sale price"
+    residentialSalesPriceTrend: ExtendedDetails
+    "Percent of turnover for SFRs in last quarter"
+    singleFamilyResidenceTurnover: BigDecimal
+    "Trend of total residential sales between the last two quarters"
+    velocity: Int
+    "Average single-family residential tax amount"
+    averageTaxUSD: Int
+    "Percentage of owner-occupied single-family residences"
+    percentOwnerOccupied: BigDecimal
+    "Average number of years of occupancy for single-family residences"
+    averageOccupancyDuration: Int
+    "Average year single-family residence built"
+    averageYearBuilt: Int
+    "Average number of bedrooms in single-family residence, rounded to nearest quarter"
+    averageBedrooms: BigDecimal
+    "Average number of bathrooms in single-family residence, rounded to nearest quarter"
+    averageBathrooms: BigDecimal
+    "Average living space in single-family residence, in square feet"
+    averageLivingSpaceSquareFootage: Int
+    "Percent of single-family residences with pools"
+    poolPercentage: BigDecimal
+    "Average lot size for single-family residence"
+    averageLotSizeAcres: BigDecimal
+    "Percentage of single-family residences vs. commercial properties"
+    singleFamilyResidencePercent: BigDecimal
+    "Number of commercial properties"
+    commercialProperties: Int
+    "Number of single-family residences"
+    singleFamilyProperties: Int
+    "Number of condominiums"
+    condominiums: Int
+    "Number of duplexes"
+    duplex: Int
+    "Number of apartments"
+    apartment: Int
+    "Name of most common residential lender"
+    lender: String
+    "Overall score. Higher score indicates more walkable area."
+    walkability: ExtendedDetails
+    "Winter seasonal average temperature (degrees F)"
+    temperatureAverageWinterF: String
+    "Spring seasonal average temperature (degrees F)"
+    temperatureAverageSpringF: String
+    "Summer seasonal average temperature (degrees F)"
+    temperatureAverageSummerF: String
+    "Autumn seasonal average temperature (degrees F)"
+    temperatureAverageAutumnF: String
+    "Annual average precipitation (inches)"
+    precipitationAverageInchesAnnual: String
+    "Annual average snowfall (inches)"
+    snowfallAverageInchesAnnual: String
+    "Percent annual average clear days"
+    clearDaysPercentAnnual: String
+    "Percent annual average partly cloudy days"
+    partlyCloudDaysPercentAnnual: String
+    "Percent annual average cloudy days"
+    cloudyDaysPercentAnnual: String
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage}
+
+type MacroNeighborhood {
+    "Macro neighborhood ID"
+    macroNeighborhoodID: String
+    "Macro neighborhood name"
+    macroNeighborhoodName: String
+    "Overall score. Higher score indicates more walkable area."
+    walkability: ExtendedDetails
+    "Overall score (0.0-5.0). Higher score indicates more bike opportunities."
+    bikeScore: String
+    "Overall score (0.0-5.0) Higher score indicates higher degree of driving accessibility."
+    driveScore: String
+    "Overall score (0.0-5.0). Higher scores indicate areas more accessible by mass transit"
+    publicTransitScore: String
+    "Total single family residence (SFR) sales last quarter"
+    singleFamilyResidenceSales: Int
+    "Average SFR sale price"
+    averageSingleFamilyResidencePriceUSD: Int
+    "Average SFR first mortgage"
+    averageSingleFamilyResidenceFirstMortgageUSD: Int
+    "Average SFR loan-to-value ratio (LTV)"
+    averageSingleFamilyResidenceLTV: BigDecimal
+    "Total condominium sales last quarter"
+    condominiumSalesUSD: Int
+    "Average condominium sale price"
+    averageCondominiumPriceUSD: Int
+    "Average condominium first mortgage"
+    averageCondominiumFirstMortgageUSD: Int
+    "Average condominium LTV"
+    averageCondominiumLTV: BigDecimal
+    "Overall trend for residential sales"
+    residentialSalesTrend: ExtendedDetails
+    "Overall trend for residential sale price"
+    residentialSalesPriceTrend: ExtendedDetails
+    "Percent of turnover for SFRs in last quarter"
+    singleFamilyResidenceTurnover: BigDecimal
+    "Trend of total residential sales between the last two quarters"
+    velocity: Int
+    "Average single-family residential tax amount"
+    averageTaxUSD: Int
+    "Percentage of owner-occupied single-family residences"
+    percentOwnerOccupied: BigDecimal
+    "Average number of years of occupancy for single-family residences"
+    averageOccupancyDuration: Int
+    "Average year single-family residence built"
+    averageYearBuilt: Int
+    "Average number of bedrooms in single-family residence, rounded to nearest quarter"
+    averageBedrooms: BigDecimal
+    "Average number of bathrooms in single-family residence, rounded to nearest quarter"
+    averageBathrooms: BigDecimal
+    "Average living space in single-family residence, in square feet"
+    averageLivingSpaceSquareFootage: Int
+    "Percent of single-family residences with pools"
+    poolPercentage: BigDecimal
+    "Average lot size for single-family residence"
+    averageLotSizeAcres: BigDecimal
+    "Percentage of single-family residences vs. commercial properties"
+    singleFamilyResidencePercent: BigDecimal
+    "Number of commercial properties"
+    commercialProperties: Int
+    "Number of single-family residences"
+    singleFamilyProperties: Int
+    "Number of condominiums"
+    condominiums: Int
+    "Number of duplexes"
+    duplex: Int
+    "Number of apartments"
+    apartment: Int
+    "Name of most common residential lender"
+    lender: String
+    "Winter seasonal average temperature (degrees F)"
+    temperatureAverageWinterF: String
+    "Spring seasonal average temperature (degrees F)"
+    temperatureAverageSpringF: String
+    "Summer seasonal average temperature (degrees F)"
+    temperatureAverageSummerF: String
+    "Autumn seasonal average temperature (degrees F)"
+    temperatureAverageAutumnF: String
+    "Annual average precipitation (inches)"
+    precipitationAverageInchesAnnual: String
+    "Annual average snowfall (inches)"
+    snowfallAverageInchesAnnual: String
+    "Percent annual average clear days"
+    clearDaysPercentAnnual: String
+    "Percent annual average partly cloudy days"
+    partlyCloudDaysPercentAnnual: String
+    "Percent annual average cloudy days"
+    cloudyDaysPercentAnnual: String
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage}
+
+type SubNeighborhood {
+    "Sub-neighborhood ID"
+    subNeighborhoodID: String
+    "Sub-neighborhood name"
+    subNeighborhoodName: String
+    "Overall score. Higher score indicates more walkable area."
+    walkability: ExtendedDetails
+    "Overall score (0.0-5.0). Higher score indicates more bike opportunities."
+    bikeScore: String
+    "Overall score (0.0-5.0) Higher score indicates higher degree of driving accessibility."
+    driveScore: String
+    "Overall score (0.0-5.0). Higher scores indicate areas more accessible by mass transit"
+    publicTransitScore: String
+    "Total single family residence (SFR) sales last quarter"
+    singleFamilyResidenceSales: Int
+    "Average SFR sale price"
+    averageSingleFamilyResidencePriceUSD: Int
+    "Average SFR first mortgage"
+    averageSingleFamilyResidenceFirstMortgageUSD: Int
+    "Average SFR loan-to-value ratio (LTV)"
+    averageSingleFamilyResidenceLTV: BigDecimal
+    "Total condominium sales last quarter"
+    condominiumSalesUSD: Int
+    "Average condominium sale price"
+    averageCondominiumPriceUSD: Int
+    "Average condominium first mortgage"
+    averageCondominiumFirstMortgageUSD: Int
+    "Average condominium LTV"
+    averageCondominiumLTV: BigDecimal
+    "Overall trend for residential sales"
+    residentialSalesTrend: ExtendedDetails
+    "Overall trend for residential sale price"
+    residentialSalesPriceTrend: ExtendedDetails
+    "Percent of turnover for SFRs in last quarter"
+    singleFamilyResidenceTurnover: BigDecimal
+    "Trend of total residential sales between the last two quarters"
+    velocity: Int
+    "Average single-family residential tax amount"
+    averageTaxUSD: Int
+    "Percentage of owner-occupied single-family residences"
+    percentOwnerOccupied: BigDecimal
+    "Average number of years of occupancy for single-family residences"
+    averageOccupancyDuration: Int
+    "Average year single-family residence built"
+    averageYearBuilt: Int
+    "Average number of bedrooms in single-family residence, rounded to nearest quarter"
+    averageBedrooms: BigDecimal
+    "Average number of bathrooms in single-family residence, rounded to nearest quarter"
+    averageBathrooms: BigDecimal
+    "Average living space in single-family residence, in square feet"
+    averageLivingSpaceSquareFootage: Int
+    "Percent of single-family residences with pools"
+    poolPercentage: BigDecimal
+    "Average lot size for single-family residence"
+    averageLotSizeAcres: BigDecimal
+    "Percentage of single-family residences vs. commercial properties"
+    singleFamilyResidencePercent: BigDecimal
+    "Number of commercial properties"
+    commercialProperties: Int
+    "Number of single-family residences"
+    singleFamilyProperties: Int
+    "Number of condominiums"
+    condominiums: Int
+    "Number of duplexes"
+    duplex: Int
+    "Number of apartments"
+    apartment: Int
+    "Name of most common residential lender"
+    lender: String
+    "Winter seasonal average temperature (degrees F)"
+    temperatureAverageWinterF: String
+    "Spring seasonal average temperature (degrees F)"
+    temperatureAverageSpringF: String
+    "Summer seasonal average temperature (degrees F)"
+    temperatureAverageSummerF: String
+    "Autumn seasonal average temperature (degrees F)"
+    temperatureAverageAutumnF: String
+    "Annual average precipitation (inches)"
+    precipitationAverageInchesAnnual: String
+    "Annual average snowfall (inches)"
+    snowfallAverageInchesAnnual: String
+    "Percent annual average clear days"
+    clearDaysPercentAnnual: String
+    "Percent annual average partly cloudy days"
+    partlyCloudDaysPercentAnnual: String
+    "Percent annual average cloudy days"
+    cloudyDaysPercentAnnual: String
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage}
+
+type ResidentialNeighborhood {
+    residentialNeighborhoodID: String
+    residentialNeighborhoodName: String
+    "Overall score (0.0-5.0). Higher score indicates more bike opportunities."
+    bikeScore: String
+    "Overall score (0.0-5.0) Higher score indicates higher degree of driving accessibility."
+    driveScore: String
+    "Overall score (0.0-5.0). Higher scores indicate areas more accessible by mass transit"
+    publicTransitScore: String
+    "Total single family residence (SFR) sales last quarter"
+    singleFamilyResidenceSales: Int
+    "Average SFR sale price"
+    averageSingleFamilyResidencePriceUSD: Int
+    "Average SFR first mortgage"
+    averageSingleFamilyResidenceFirstMortgageUSD: Int
+    "Average SFR loan-to-value ratio (LTV)"
+    averageSingleFamilyResidenceLTV: BigDecimal
+    "Total condominium sales last quarter"
+    condominiumSalesUSD: Int
+    "Average condominium sale price"
+    averageCondominiumPriceUSD: Int
+    "Average condominium first mortgage"
+    averageCondominiumFirstMortgageUSD: Int
+    "Average condominium LTV"
+    averageCondominiumLTV: BigDecimal
+    "Overall trend for residential sales"
+    residentialSalesTrend: ExtendedDetails
+    "Overall trend for residential sale price"
+    residentialSalesPriceTrend: ExtendedDetails
+    "Percent of turnover for SFRs in last quarter"
+    singleFamilyResidenceTurnover: BigDecimal
+    "Trend of total residential sales between the last two quarters"
+    velocity: Int
+    "Average single-family residential tax amount"
+    averageTaxUSD: Int
+    "Percentage of owner-occupied single-family residences"
+    percentOwnerOccupied: BigDecimal
+    "Average number of years of occupancy for single-family residences"
+    averageOccupancyDuration: Int
+    "Average year single-family residence built"
+    averageYearBuilt: Int
+    "Average number of bedrooms in single-family residence, rounded to nearest quarter"
+    averageBedrooms: BigDecimal
+    "Average number of bathrooms in single-family residence, rounded to nearest quarter"
+    averageBathrooms: BigDecimal
+    "Average living space in single-family residence, in square feet"
+    averageLivingSpaceSquareFootage: Int
+    "Percent of single-family residences with pools"
+    poolPercentage: BigDecimal
+    "Average lot size for single-family residence"
+    averageLotSizeAcres: BigDecimal
+    "Percentage of single-family residences vs. commercial properties"
+    singleFamilyResidencePercent: BigDecimal
+    "Number of commercial properties"
+    commercialProperties: Int
+    "Number of single-family residences"
+    singleFamilyProperties: Int
+    "Number of condominiums"
+    condominiums: Int
+    "Number of duplexes"
+    duplex: Int
+    "Number of apartments"
+    apartment: Int
+    "Name of most common residential lender"
+    lender: String
+    "Overall score. Higher score indicates more walkable area."
+    walkability: ExtendedDetails
+    "Winter seasonal average temperature (degrees F)"
+    temperatureAverageWinterF: String
+    "Spring seasonal average temperature (degrees F)"
+    temperatureAverageSpringF: String
+    "Summer seasonal average temperature (degrees F)"
+    temperatureAverageSummerF: String
+    "Autumn seasonal average temperature (degrees F)"
+    temperatureAverageAutumnF: String
+    "Annual average precipitation (inches)"
+    precipitationAverageInchesAnnual: String
+    "Annual average snowfall (inches)"
+    snowfallAverageInchesAnnual: String
+    "Percent annual average clear days"
+    clearDaysPercentAnnual: String
+    "Percent annual average partly cloudy days"
+    partlyCloudDaysPercentAnnual: String
+    "Percent annual average cloudy days"
+    cloudyDaysPercentAnnual: String
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int,pageSize: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage}
+
+type PostCode {
+    "Encoded zip code ID"
+    postCode: String
+    "Encoded zip code name"
+    postCodeName: String
+
+    "Total single-family residence (SFR) sales last quarter"
+    singleFamilyResidenceSales: Int
+    "Average SFR sale price"
+    averageSingleFamilyResidencePriceUSD: Int
+    "Average SFR first mortgage"
+    averageSingleFamilyResidenceFirstMortgageUSD: Int
+    "Average SFR loan-to-value ratio (LTV)"
+    averageSingleFamilyResidenceLTV: Float
+    "Total condominium sales last quarter"
+    condominiumSalesUSD: Int
+    "Average condominium sale price"
+    averageCondominiumPriceUSD: Int
+    "Average condominium first mortgage"
+    averageCondominiumFirstMortgageUSD: Int
+    "Average condominium loan-to-value ratio (LTV)"
+    averageCondominiumLTV: Float
+    "Overall trend for residential sales"
+    residentialSalesTrend: ExtendedDetails
+    "Overall trend for residential sale price"
+    residentialSalesPriceTrend: ExtendedDetails
+    "Percent of turnover for SFRs in last quarter"
+    singleFamilyResidenceTurnover: Float
+    "Trend of total residential sales between the last two quarters"
+    velocity: Int
+    "Average single-family residential tax amount"
+    averageTaxUSD: Int
+    "Percentage of owner-occupied single-family residences"
+    percentOwnerOccupied: Float
+    "Average number of years of occupancy for single-family residences"
+    averageOccupancyDuration: Int
+    "Average year single-family residence was built"
+    averageYearBuilt: Int
+    "Average number of bedrooms in single-family residence, rounded to nearest quarter"
+    averageBedrooms: Float
+    "Average number of bathrooms in single-family residence, rounded to nearest quarter"
+    averageBathrooms: Float
+    "Average living space in single-family residence, in square feet"
+    averageLivingSpaceSquareFootage: Int
+    "Percentage of single-family residences with pools"
+    poolPercentage: Float
+    "Average lot size for single-family residences"
+    averageLotSizeAcres: Float
+    "Percentage of single-family residences vs. commercial properties"
+    singleFamilyResidencePercent: Float
+    "Number of commercial properties"
+    commercialProperties: Int
+    "Number of single-family residences"
+    singleFamilyProperties: Int
+    "Number of condominiums"
+    condominiums: Int
+    "Number of duplexes"
+    duplex: Int
+    "Number of apartments"
+    apartment: Int
+    "Name of the most common residential lender"
+    lender: String
+    "Overall score (0.0-5.0). Higher score indicates more bike opportunities."
+    bikeScore: String
+    "Overall score (0.0-5.0) Higher score indicates higher degree of driving accessibility."
+    driveScore: String
+    "Overall score (0.0-5.0). Higher scores indicate areas more accessible by mass transit"
+    publicTransitScore: String
+    "Overall score. Higher score indicates more walkable area."
+    walkability: ExtendedDetails
+    "Winter seasonal average temperature (degrees F)"
+    temperatureAverageWinterF: String
+    "Spring seasonal average temperature (degrees F)"
+    temperatureAverageSpringF: String
+    "Summer seasonal average temperature (degrees F)"
+    temperatureAverageSummerF: String
+    "Autumn seasonal average temperature (degrees F)"
+    temperatureAverageAutumnF: String
+    "Annual average precipitation (inches)"
+    precipitationAverageInchesAnnual: String
+    "Annual average snowfall (inches)"
+    snowfallAverageInchesAnnual: String
+    "Percent annual average clear days"
+    clearDaysPercentAnnual: String
+    "Percent annual average partly cloudy days"
+    partlyCloudDaysPercentAnnual: String
+    "Percent annual average cloudy days"
+    cloudyDaysPercentAnnual: String
+}
+
+type College {
+    "University ID"
+    universityID: Int @deprecated(reason: "Use collegeID instead")
+    "University Name"
+    universityName: String @deprecated(reason: "Use collegeName instead")
+    "Campus name"
+    campusName: String
+    "College ID"
+    collegeID: Int
+    "College Name"
+    collegeName: String
+}
+
+type SchoolDistrict {
+    "School district ID"
+    schoolDistrictID: String
+    "School district name"
+    schoolDistrictName: String
+}
+
+type SchoolAttendanceZone {
+    "School Attendance Zone ID"
+    schoolAttendanceZoneID: String
+    "School Attendance Zone name"
+    schoolAttendanceZoneName: String
+}
+
+type DataLinkDunAndBradstreet {
+    "Unique ID for each Place record in the product"
+    placeId: String
+    "Publication date of each Place record. Format is YYYY-MM-DD"
+    vintage: String
+    "3rd Party ID Value"
+    linkId: String
+    "Publication date of 3rd Party ID. Format is YYYY-MM-DD"
+    linkIdVintage:String
+    "3rd Party ID label name"
+    linkIdType:String
+    "Unique identifier for the address record. Not available in all countries"
+    preciselyId: String
+    "PBKey vintage (date or vintage). Only populated when there is a PBKey. Format is YYYY-MM"
+    preciselyIdVintage: String
+    "PBKey of the parent address record, if applicable. Identifies the parent building for secondary addresses. Not available in all countries"
+    parentPreciselyId: String
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+#    replacementCost(pageNumber: Int, pageSize: Int): ReplacementCostPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+    historicalSales(relationshipType: [Int], pageNumber: Int, pageSize: Int, beforeContractDate: String, afterContractDate: String): HistoricalSalesPage
+}
+
+type DatalinkOverture {
+    "3rd Party ID Value"
+    linkId: String
+    "3rd Party ID Date"
+    linkIdDate: String
+    "3rd Party ID label name"
+    linkIdType:String
+    "Unique identifier for the address record. Not available in all countries"
+    preciselyId: String
+    "PBKey vintage (date or vintage). Only populated when there is a PBKey. Format is YYYY-MM"
+    preciselyIdVintage: String
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+}
+
+type DatalinkGeoXRoof {
+    "Unique and persistent feature ID for the building structure"
+    buildingID: String
+    "Footprint's unique ID"
+    footprintID: String
+    "Longitude of the center of the footprint"
+    centerLongitude: Float
+    "Latitude of the center of the footprint"
+    centerLatitude: Float
+    "The Coordinate Reference System (CRS) used to define the geographic coordinates of the footprint"
+    coordinateReferenceSystem: Int
+    "Shape of the buildings roof"
+    roofType: String
+    "Total flat area on the buildings roof"
+    flatAreaSquareFootage: BigDecimal
+    "Total hip area on the buildings roof"
+    hipAreaSquareFootage: BigDecimal
+    "External material of the buildings roof based on the most dominant material"
+    roofMaterial: String
+    "Condition of the buildings roof based on roof damage evidence (Excellent/Good/Fair/Poor/Bad/Damaged)"
+    roofCondition: String
+    "Total area of rust on the buildings roof"
+    rustAreaSquareFootage: BigDecimal
+    "Total area of ponding on the buildings roof"
+    pondingAreaSquareFootage: BigDecimal
+    "Is the roof of the building covered by a tarp (true/false)"
+    tarpEvidence: Boolean
+    "Total area of discoloration on the buildings roof"
+    discolorationAreaSquareFootage: BigDecimal
+    "Total area of solar panels on the buildings roof"
+    solarPanelAreaSquareFootage:BigDecimal
+    "Total count of air conditioner on the buildings roof"
+    airConditionerCount: BigDecimal
+    "The date of the image used for property data analysis"
+    imageDate: LocalDate
+    "The date on which the model was processed"
+    modelRunDate: LocalDate
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+}
+
+type DatalinkGeoXProperty {
+    "Unique and persistent feature ID for the building structure"
+    buildingID: String
+    "Footprint's unique ID"
+    footprintID: String
+    "Longitude of the center of the footprint"
+    centerLongitude: Float
+    "Latitude of the center of the footprint"
+    centerLatitude: Float
+    "The Coordinate Reference System (CRS) used to define the geographic coordinates of the footprint"
+    coordinateReferenceSystem: Int
+    "The area within the perimeter of the building"
+    footprintAreaSquareFootage: BigDecimal
+    "Year the buildings construction was complete"
+    yearBuilt: String
+    "Occupancy of the property (resturaunt/hotel/etc.)"
+    occupancy: String
+    "Occupancy of the adjacent buildings to the property (resturaunt/hotel/etc.)"
+    occupancyOfClosestBuildings: String
+    "Residential/Commercial"
+    landUseDescription: String
+    "Maximum height of the building above ground level"
+    maximumBuildingHeightFeet: BigDecimal
+    "Minimum height of the ground above sea level adjacent to the building"
+    minimumGroundHeightFeet: BigDecimal
+    "Total number of stories in the building"
+    numberOfStories: BigDecimal
+    "Total square footage of the building"
+    squareFootage: BigDecimal
+    "Total amount of pools in the buildings parcel"
+    poolCount: BigDecimal
+    "Total amount of pool enclosures in the buildings parcel. A pool enclosure is a cover made from materials like mesh, glass, or aluminum that surrounds a swimming pool to provide safety and protection from debris"
+    poolEnclosureCount: BigDecimal
+    "Total amount of temporary pools in the buildings parcel"
+    temporaryPoolCount: BigDecimal
+    "Total amount of trampolines in the buildings parcel"
+    trampolineCount: BigDecimal
+    "Total number of buildings in parcel"
+    numberOfBuildingsInParcel: Int
+    "The date of the image used for property data analysis"
+    imageDate: LocalDate
+    "The date on which the model was processed"
+    modelRunDate: LocalDate
+    addresses(relationshipType: [Int], pageNumber: Int, pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int, pageSize: Int, buildingType: String): BuildingPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int, pageSize: Int, propertyCategory: String): PropertyAttributePage
+    places(relationshipType: [Int], pageNumber: Int, pageSize: Int, sic8Description: String): PlacePage
+}
+
+
+type DatalinkGeoXVegetation {
+    "Unique and persistent feature ID for the building structure"
+    buildingID: String
+    "Footprint's unique ID"
+    footprintID: String
+    "Longitude of the center of the footprint"
+    centerLongitude: Float
+    "Latitude of the center of the footprint"
+    centerLatitude: Float
+    "The Coordinate Reference System (CRS) used to define the geographic coordinates of the footprint"
+    coordinateReferenceSystem: Int
+    "Percentage of roof area covered by tree overhang"
+    treeOverhangPercent: BigDecimal
+    "Distance of the building edge to the nearest tree"
+    distanceToTreeFeet: BigDecimal
+    "Distance of the building edge to the nearest shrub"
+    distanceToShrubFeet: BigDecimal
+    "Distance of the building edge to the nearest vegetation (tree or shrub)"
+    distanceToVegetationFeet: BigDecimal
+    "Percentage of the radius around the building containing trees"
+    treeZone1Percent: BigDecimal
+    "Percentage of the radius around the building containing trees"
+    treeZone2Percent: BigDecimal
+    "Percentage of the radius around the building containing trees"
+    treeZone3Percent: BigDecimal
+    "Percentage of the radius around the building containing trees"
+    treeZone4Percent: BigDecimal
+    "Percentage of the radius around the building containing shrub"
+    shrubZone1Percent: BigDecimal
+    "Percentage of the radius around the building containing shrub"
+    shrubZone2Percent: BigDecimal
+    "Percentage of the radius around the building containing shrub"
+    shrubZone3Percent: BigDecimal
+    "Percentage of the radius around the building containing shrub"
+    shrubZone4Percent: BigDecimal
+    "Percentage of the radius around the building containing vegetation (tree or shrub)"
+    vegetationZone1Percent: BigDecimal
+    "Percentage of the radius around the building containing vegetation (tree or shrub)"
+    vegetationZone2Percent: BigDecimal
+    "Percentage of the radius around the building containing vegetation (tree or shrub)"
+    vegetationZone3Percent: BigDecimal
+    "Percentage of the radius around the building containing vegetation (tree or shrub)"
+    vegetationZone4Percent: BigDecimal
+    "The date of the image used for property data analysis"
+    imageDate: LocalDate
+    "The date on which the model was processed"
+    modelRunDate: LocalDate
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+}
+
+type HistoricalSales {
+    "Unique ID for each record in the product."
+    historicalPropertyAttributeID: String
+    "ID to link Precisely Property Attributes Assessment products."
+    propertyAttributeID: String
+    "Unique ID for an addressable location. Not always available."
+    preciselyID: String
+    "The parent ID for the PreciselyID which represents the address for a building with units, apartments, and suites. Only present when applicable."
+    parentPreciselyID: String
+    "Link ID between Precisely Parcel Boundaries and Property Attribute datasets."
+    plinkID: String
+    "The first name and middle name (when present) without abbreviations, or first name and middle initial (if that is how it appears on the document)."
+    sellerFirstName: String
+    "If the last name is composed of two names, both are entered in the sequence they appear separated with a space, e.g. Amy B. Jefferson Wright, entered as: JEFFERSON WRIGHT Last names such as Mc Neil, O'Brien, etc. are entered with no space, apostrophe or any other punctuation e.g. OBRIEN, MCNEIL. Names followed by 2nd, 3rd, or 4th are entered in the last name field after the name as roman numerals: 2nd = SMITH II, 3rd = SMITH III, 4th = SMITH IV. All other title designations are entered after the last name, such as: JR, SR, ESQ, PHD If Seller Name is blurred or missing from document, this field will show: NOT PROVIDED"
+    sellerLastName: String
+    "Used to identify the nature of each grantor keyed from the recorded document."
+    sellerIDCode: ExtendedDetails
+    "The first name and middle name (when present) without abbreviations, or first name and middle initial (if that is how it appears on the document)."
+    seller2FirstName: String
+    "If the last name is composed of two names, both are entered in the sequence they appear separated with a space, e.g. Amy B. Jefferson Wright, entered as: JEFFERSON WRIGHT Last names such as Mc Neil, O'Brien, etc. are entered with no space, apostrophe or any other punctuation e.g. OBRIEN, MCNEIL. Names followed by 2nd, 3rd, or 4th are entered in the last name field after the name as roman numerals: 2nd = SMITH II, 3rd = SMITH III, 4th = SMITH IV. All other title designations are entered after the last name, such as: JR, SR, ESQ, PHD If Seller Name is blurred or missing from document, this field will show: NOT PROVIDED"
+    seller2LastName: String
+    "Used to identify the nature of each grantor keyed from the recorded document."
+    seller2IDCode: ExtendedDetails
+    "Full formatted address for the seller"
+    sellerMailAddress: String
+    "Parsed city name for seller mailing address"
+    sellerMailCity: String
+    "Parsed state abbreviation for seller mailing address"
+    sellerMailState: String
+    "Postal Code for seller mailing address"
+    sellerMailPostCode: String
+    "Postal Code Extension for seller mailing address. This field does not have 100% fill rate."
+    sellerMailPlus4: String
+    "The first name and middle name (when present) without abbreviations, or first name and middle initial (if that is how it appears on the document)."
+    buyerFirstName: String
+    "If the last name is composed of two names, both are entered in the sequence they appear separated with a space, e.g. Amy B. Jefferson Wright, entered as: JEFFERSON WRIGHT Last names such as Mc Neil, O'Brien, etc. are entered with no space, apostrophe or any other punctuation e.g. OBRIEN, MCNEIL. Names followed by 2nd, 3rd, or 4th are entered in the last name field after the name as roman numerals: 2nd = SMITH II, 3rd = SMITH III, 4th = SMITH IV. All other title designations are entered after the last name, such as: JR, SR, ESQ, PHD If Seller Name is blurred or missing from document, this field will show: NOT PROVIDED"
+    buyerLastCorporationName: String
+    "Used to identify the nature of each grantee keyed from the recorded document."
+    buyerIDCode: ExtendedDetails
+    "The first name and middle name (when present) without abbreviations, or first name and middle initial (if that is how it appears on the document)."
+    buyer2FirstName: String
+    "If the last name is composed of two names, both are entered in the sequence they appear separated with a space, e.g. Amy B. Jefferson Wright, entered as: JEFFERSON WRIGHT Last names such as Mc Neil, O'Brien, etc. are entered with no space, apostrophe or any other punctuation e.g. OBRIEN, MCNEIL. Names followed by 2nd, 3rd, or 4th are entered in the last name field after the name as roman numerals: 2nd = SMITH II, 3rd = SMITH III, 4th = SMITH IV. All other title designations are entered after the last name, such as: JR, SR, ESQ, PHD If Seller Name is blurred or missing from document, this field will show: NOT PROVIDED"
+    buyer2LastCorporationName: String
+    "Used to identify the nature of each grantee keyed from the recorded document."
+    buyer2IDCode: ExtendedDetails
+    "The vesting code, when present, indicates how the buyers took title to the subject property. Note: The vesting codes EA and EU should not appear on records being keyed by IDM since we will be picking up all Buyer names involved in the transaction. However, these codes may still apply for transfer data purchased from a third party vendor."
+    buyerVestCode: ExtendedDetails
+    "Full formatted address for the buyer."
+    buyerMailAddress: String
+    "Parsed city name for buyer mailing address"
+    buyerMailCity: String
+    "Parsed state abbreviation for buyer mailing address"
+    buyerMailState: String
+    "Postal Code for buyer mailing address."
+    buyerMailPostCode: String
+    "Postal Code Extension for buyer mailing address. This field does not have 100% fill rate."
+    buyerMailExtension: String
+    "Formatted first line of the property's physical address"
+    addressLine: String
+    "City name"
+    city: String
+    "State abbreviation"
+    state: String
+    "Postal Code"
+    postalCode: String
+    "Postal Code Extension"
+    postalCodeExtension: String
+    "Formatted assessor's parcel number (APN) or parcel identification number - an identifier assigned by the assessing agency to simplify the identification of parcels. APN formatting and composition vary by agency, but the APN is usually composed of map-book, page, and parcel numbers. Some jurisdictions use section-township-range values as part of the APN."
+    propertyAPN: String
+    "Indicates the number of APNs (2-9) appearing on the conveying instrument. Left blank if only one parcel."
+    apnSequence: ExtendedDetails
+    "Combination of state FIPS code (first two digits) and county FIPS code (last 3 digits)"
+    fips: String
+    "Property use as indicated on the trust deed (mortgage) and/or attached Rider."
+    propertyUseCode: ExtendedDetails
+    "Deed Document Type Code"
+    deedDocumentTypeCode: ExtendedDetails
+    "Indicates the document is an inter-family transfer"
+    interFamily: String
+    "The official date of the document recordation in YYYY-MM-DD format"
+    recordingDate: LocalDate
+    "Populated when counties use book and page reference without the document number, instead of the document number."
+    recordersBookNumber: String
+    "Populated when counties use book and page reference without the document number, instead of the document number."
+    recordersPageNumber: String
+    "Sequential number assigned to documents at the time of recording for identification and to establish the order of recordation."
+    recordersDocumentNumber: String
+    "Indicates less than 100% ownership was transferred by the recorded instrument. For example, a partner sells only his 50% interest. This also applies to transfers where the Grantors entire ownership interest is LESS than 100%. For example, the Grantor conveys all of his interest in the property, which is a 25% interest. When the percentage is a single digit (1-9), it is preceded with a zero: 5% = 05. When interest shown is a whole number plus a value after the decimal or fraction, it is rounded to nearest whole number only: 75.5% = 76; 33 1/3% = 33, etc. Note: If there are two or more parties each conveying a partial interest, where the total interest conveyed equals 100% - NOT a partial interest."
+    partialInterestTransferred: ExtendedDetails
+    "Identifies properties which include more than one lot or partial lots."
+    legalLotCode: ExtendedDetails
+    "The individual lot(s) which comprise the property. The actual lot number(s) such as in a tract or subdivision. If more than one, as many multiple lot numbers as allowed by the field length are entered, separated with a comma (,) or ampersand (&). A hyphen is used to indicate a range (-). Refer Legal: Lot Code field."
+    legalLotNumbers: String
+    "The block of the subdivision or city in which the property is located"
+    legalBlock: String
+    "The section of the city in which the property is located. Not the same as the “Section” of a Township-Range. Refer to Legal: Section/Township/ Range/Meridian field."
+    legalSection: String
+    "The district in which the property is located. Usually a numeric code corresponding to the literal name in Legal: City, Municipality, Township field."
+    legalDistrict: String
+    "A large portion or tract of land (which may also encompass many individual blocks or lots) in which the property is located."
+    legalLandLot: String
+    "The subdivision unit number. Common for condominiums, town homes, etc. Not necessarily the same as the Property Unit Number field."
+    legalUnit: String
+    "The jurisdiction in which the property is located. May be “Unincorporated”, if applicable. Often a description of the code provided in Legal: District field. Not necessarily the same as the Property City field."
+    legalCityTownshipMunicipality: String
+    "The name of the subdivision, plat, or tract in which the property is located."
+    legalSubdivisionName: String
+    "Generally, the phase of a subdivision or tract development."
+    legalPhaseNumber: String
+    "The number of the tract in which the property is located. Followed by \"POR\" (portion of) when applicable."
+    legalTractNumber: String
+    "Lists exceptions, when only a portion of Block, Lot, Tract or Subdivision is entered in the specific field. Or, when legal description components are not fielded, this field will be populated. Refer to Legal Description Code field."
+    legalShortDescription: String
+    "Format: SEC 99 TWN 99A RNG 99A Where \"A\" = Directional (N/S for TWN and E/W for RNG)"
+    legalSectionTownshipRangeMeridian: String
+    "Legal description code."
+    legalDescriptionCode: ExtendedDetails
+    "Standardized to identify each portion. Multiples indicated with the ampersand (&), and ranges separated with a hyphen (-). Depending on the length of the Map Reference, spaces may be omitted."
+    recordersMapReference: String
+    "Current valid deed codes."
+    deedTransactionType: ExtendedDetails
+    "Mortgage info recorded at the time of deed recording. The sequential Document number or the Book/Page number assigned to the Concurrent Mortgage at the time of recording for identification and to establish the order of recordation. Note: The Document number takes priority if both Document number and Book and Page are recorded on the document. Note: If Book and Page values are keyed, separate the values with a slash ('/') Example: \"4778/456\" = Book 4778, Page 456"
+    recorderDocumentNumber: String
+    "The date that the document was executed by the parties. Pre-dates the recording date. In some cases, may be the notary date in YYYY-MM-DD format."
+    contractDate: LocalDate
+    "Total sale price relating to all properties conveyed by the corresponding instrument. If more than one parcel was included on the conveying instrument there is no way to allot the price to each parcel. Whenever the recorded document (deed) indicates the actual sales price, it will be entered here in whole dollars - see Sales Price Code Field = 'D'."
+    salesPriceUSD: Int
+    "Sales price code."
+    salesPriceCode: ExtendedDetails
+    "Applies in only designated cities where they levy a city tax on all purchase money real estate transfers within their jurisdiction. Input format: 99999v99 (implied decimal)"
+    cityTransferTax: Float
+    "Generally appears in the form of a transfer tax stamp on the deed. The stamp amount represents a rate levied by the state per $1,000 of consideration paid in the transaction. Depending on the individual state, the stamp amount when converted to the actual transaction amount, using the corresponding rate, may represent the full sales price or only the amount of equity transferred. i.e. cash down plus any new financing. Input format: 99999v99 (implied decimal)"
+    stateTransferTax: Float
+    "Unique to certain regions where you add the city and county transfer tax amounts to compute the full sales price. Input format: 999999v99 (implied decimal)"
+    totalTransferTax: Float
+    "Mortgage info recorded at the time of deed recording. Name of the beneficiary to the first trust deed (mortgage). When more that one Lender is reported, only the first Lender appearing on the document is entered. If a Trust, along with Trustees appear as Lender, then only the Trust Name is entered. Note: Whenever we encounter a mortgage/trust deed document that also references an Assignment of Mortgage, our practice is to capture the name of the Lender that ORIGINATED the loan, rather than the name of the Assignee Lender."
+    lenderName: String
+    "Mortgage info recorded at the time of deed recording."
+    lenderType: ExtendedDetails
+    "Mortgage info recorded at the time of deed recording. Mortgage (purchase money) recorded concurrently with the conveying instrument. Reported in dollars only, no commas (,). Not calculated when loan made in installments distributed on a monthly or annual basis. Note: On Assumed Loans (Field #78 = 'A'), the loan amount being assumed is entered here, if available."
+    loanAmountUSD: Int
+    "Mortgage info recorded at the time of deed recording. Indicates the type of loan, if able to determine from the recorded document."
+    loanType: ExtendedDetails
+    "Mortgage info recorded at the time of deed recording. When available will indicate the type of interest rate terms for the Mortgage AND/OR see Loan Type (Field #78). Left blank if unknown. Note: 1. When document indicates the loan is initiated at an Adjustable Rate, Type Financing will be 'ADJ'. 2. When document indicates the loan is initiated with a Fixed Rate, Type Financing will be 'FIX'."
+    financingType: ExtendedDetails
+    "Mortgage info recorded at the time of deed recording. When available, initial rate as given on the trust deed or rider. Input Format: 99v99 (implied decimal)"
+    initialRate: Float
+    "Mortgage info recorded at the time of deed recording. When available, the date the concurrent trust deed will be paid in full. Format: YYYY-MM-DD"
+    dueDate: LocalDate
+    "Loan amount of second trust deed concurrent (subject to) to the original (1st) loan."
+    loanAmountSecondUSD: Int
+    "Yes = an Adjustable Rate Rider recorded with the trust deed, else blank."
+    adjustableRateRider: ExtendedDetails
+    "Identifies the type of index the adjustable loan is tied to."
+    adjustableRateIndex: ExtendedDetails
+    "Identifies the margin (expressed as a percentage) that is added by the Lender to the interest rate derived from the index. If that is not available, then the value represents the maximum change in the interest rate at any one time. Input Format: 99v99 (implied decimal)"
+    changeIndex: Float
+    "Indicates the frequency the interest rates may change."
+    rateChangeFrequency: ExtendedDetails
+    "The maximum interest rate allowed on the first change date (date when loan switched from a fixed to an adjustable interest rate). Format: 99v99 (implied decimal)"
+    interestRateAdjustableMaximum: Float
+    "The minimum interest rate allowed on the first change date (date when loan switched from a fixed to an adjustable interest rate). Format: 99v99 (implied decimal)"
+    interestRateAdjustableMinimum: Float
+    "The maximum interest rate allowed for the loan. Format: 99v99 (implied decimal)"
+    interestRateMaximum: Float
+    "If available, the actual interest only period (expressed in years) OR Yes = the loan has an interest-only period."
+    interestOnlyPeriod: String
+    "Indicates initial state of the interest rate (fixed, variable, etc.) for the concurrent loan, if available."
+    interestRate: ExtendedDetails
+    "The year that the loan converts from a FIXED to ADJUSTABLE interest rate. Format: YY (Two digit year; 2005 = '05')"
+    fixedChangeDateYear: String
+    "The Month and Day that the loan converts from a FIXED to ADJUSTABLE interest rate. Format: MMDD"
+    fixedChangeFullDateMonthDay: String
+    "Indicates if a prepayment rider was recorded with the trust deed."
+    prepaymentRider: ExtendedDetails
+    "The number of months that the originated loan must remain active. If the loan is paid off early, the borrower will pay a prepayment penalty. Always expressed in months: 12, 18, 24, 36 are the most common."
+    prepaymentTermPenalty: String
+    "Name of Title Company which issues the certificate of title insurance. Taken from the Deed and/or concurrent Trust Deed. Not coded or abbreviated. If more than one Title Company Name is reported on the document, this field will report 'Multiple' versus an actual Title Company Name."
+    titleCompanyName: String
+    "REO-Flag"
+    realEstateOwnedFlag: ExtendedDetails
+    "Distressed Sale Flag"
+    distressedSaleFlag: String
+    "Loan Originator Company/Organization ID number. Sometimes referenced as NMLSR ID or Originator Company ID."
+    loanOriginatorOrganizationIDNumber: String
+    "Name or Loan Originator Organization/Company as referenced on signature page of Mortgage Document - Also referenced as Creditor."
+    loanOrganizationName: String
+    "NMLS ID Recorded on the document for the originating broker"
+    mortgageBrokerNMLSID: String
+    "NMLS Broker Name Recorded on the document."
+    mortgageBroker: String
+    "Loan Originator ID Number assigned to Individual Originating Loan. Sometimes referenced as NMLSR ID or Originator ID"
+    loanOfficerNMLSID: String
+    "Full name of Individual Loan Originator/Agent as referenced on signature page of Mortgage document"
+    loanOfficerName: String
+    "Current valid codes."
+    loanTransactionType: ExtendedDetails
+    addresses(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyType: String): AddressPage
+    parcels(relationshipType: [Int], pageNumber: Int): ParcelPage
+    buildings(relationshipType: [Int], pageNumber: Int,pageSize: Int, buildingType: String): BuildingPage
+    places(relationshipType: [Int], pageNumber: Int,pageSize: Int, sic8Description: String): PlacePage
+    propertyAttributes(relationshipType: [Int], pageNumber: Int,pageSize: Int, propertyCategory:String): PropertyAttributePage
+}
+
+type DataSetMetadata {
+    pageNumber: Int
+    pageCount: Int
+    totalPages: Int
+    count: Int
+    vintage: String
+}
+
+type DataLinkDunAndBradstreetPage {
+    metadata: DataSetMetadata
+    data: [DataLinkDunAndBradstreet]
+}
+
+type DatalinkOverturePage {
+    metadata: DataSetMetadata
+    data: [DatalinkOverture]
+}
+
+type DatalinkGeoXRoofPage {
+    metadata: DataSetMetadata
+    data: [DatalinkGeoXRoof]
+}
+
+type DatalinkGeoXPropertyPage {
+    metadata: DataSetMetadata
+    data: [DatalinkGeoXProperty]
+}
+
+type DatalinkGeoXVegetationPage {
+    metadata: DataSetMetadata
+    data: [DatalinkGeoXVegetation]
+}
+
+type ParcelPage {
+    metadata: DataSetMetadata
+    data: [Parcel]
+}
+
+type AddressPage {
+    metadata: DataSetMetadata
+    data: [Address]
+}
+
+type BuildingPage {
+    metadata: DataSetMetadata
+    data: [Building]
+}
+
+type ReplacementCostPage {
+    metadata: DataSetMetadata
+    data:[ReplacementCost]
+}
+
+type PropertyAttributePage {
+    metadata: DataSetMetadata
+    data:[PropertyAttribute]
+}
+
+type PlacePage {
+    metadata: DataSetMetadata
+    data:[Place]
+}
+
+type PlacesEntityPage {
+    metadata: DataSetMetadata
+    data:[PlacesEntity]
+}
+
+type ServiceabilityPage {
+    metadata: DataSetMetadata
+    data: [Serviceability]
+}
+
+type FloodRiskPage {
+    metadata: DataSetMetadata
+    data: [FloodRisk]
+}
+
+type PropertyFireRiskPage {
+    metadata: DataSetMetadata
+    data: [PropertyFireRisk]
+}
+
+type CoastalRiskPage {
+    metadata: DataSetMetadata
+    data: [CoastalRisk]
+}
+
+type EarthRiskPage {
+    metadata: DataSetMetadata
+    data: [EarthRisk]
+}
+
+type WildfireRiskPage {
+    metadata: DataSetMetadata
+    data: [WildfireRisk]
+}
+
+type CrimeIndexPage {
+    metadata: DataSetMetadata
+    data: [CrimeIndex]
+}
+
+type HistoricalWeatherRiskPage {
+    metadata: DataSetMetadata
+    data: [HistoricalWeatherRisk]
+}
+
+type PsyteGeodemographicsPage {
+    metadata: DataSetMetadata
+    data: [PsyteGeodemographics]
+}
+
+type GroundViewPage {
+    metadata: DataSetMetadata
+    data: [GroundView]
+}
+
+type NeighborhoodPage {
+    metadata: DataSetMetadata
+    data: [Neighborhood]
+}
+
+type ResidentialNeighborhoodPage {
+    metadata: DataSetMetadata
+    data: [ResidentialNeighborhood]
+}
+
+type MacroNeighborhoodPage {
+    metadata: DataSetMetadata
+    data: [MacroNeighborhood]
+}
+
+type SubNeighborhoodPage {
+    metadata: DataSetMetadata
+    data: [SubNeighborhood]
+}
+
+type PostCodePage {
+    metadata: DataSetMetadata
+    data: [PostCode]
+}
+
+type Neighborhoods {
+    neighborhood(pageNumber: Int,pageSize: Int): NeighborhoodPage
+    macro(pageNumber: Int,pageSize: Int): MacroNeighborhoodPage
+    subNeighborhood(pageNumber: Int,pageSize: Int): SubNeighborhoodPage
+    residential(pageNumber: Int,pageSize: Int): ResidentialNeighborhoodPage
+    postcode(pageNumber: Int,pageSize: Int): PostCodePage
+    metro(pageNumber: Int,pageSize: Int): MetroNeighborhoodPage
+}
+
+type MetroNeighborhoodPage {
+   metadata: DataSetMetadata
+   data: [MetroNeighborhood]
+}
+
+type MetroNeighborhood {
+    "Metro-neighborhood ID"
+    metroId: String
+    "Metro-neighborhood name"
+    metroName: String
+}
+
+type CollegePage {
+    metadata: DataSetMetadata
+    data: [College]
+}
+
+type SchoolDistrictPage {
+    metadata: DataSetMetadata
+    data: [SchoolDistrict]
+}
+
+type SchoolAttendanceZonePage {
+    metadata: DataSetMetadata
+    data: [SchoolAttendanceZone]
+}
+
+type Schools {
+    college(pageNumber: Int, pageSize: Int): CollegePage
+    schoolDistrict(pageNumber: Int, pageSize: Int): SchoolDistrictPage
+    schoolAttendanceZone(pageNumber: Int, pageSize: Int): SchoolAttendanceZonePage
+}
+
+type HistoricalSalesPage {
+    metadata: DataSetMetadata
+    data: [HistoricalSales]
+}
+
+""" PlaceIQ Visitor Traffic Metrics: """
+type PlaceIQMetrics {
+    "ID for the spatial feature the place is associated with"
+    spatialId: String
+    "First date available for which data is provided"
+    startDate: LocalDate
+    "The lookback period as defined in the dataset"
+    lookback: Int
+    "Total number of visitors"
+    visitors: Int
+    "Total number of visits"
+    normalizedVisits: Float
+    "Top cross-shopped retail chains within the same day as the given location"
+    crossShoppingDaily: [CrossShoppingEntry]
+    "Top cross-shopped retail chains within the same week as the given location"
+    crossShoppingWeekly: [CrossShoppingEntry]
+    "Visitation performance by weekday and weekend, calling out the top performing day"
+    dayOfWeekVisitation: DayOfWeekVisitation
+    "Visitation by different times of day"
+    hourlyVisitation: HourlyVisitation
+    "Top Home Census Block Group IDs of Visitors who have visited the location"
+    homeCensusBlockGroup: [CensusBlockGroupEntry]
+    "The median distance from a visitor's typical home dwell to the location visited"
+    medianDistanceHome: [MedianEntry]
+    "Top Daytime Census Block Group IDs of Visitors who have visited the location"
+    daytimeCensusBlockGroup: [CensusBlockGroupEntry]
+    "The median distance from a visitor's typical daytime dwell to the location visited"
+    medianDistanceDaytime: [MedianEntry]
+    "Chain brand name associated with this place (e.g. Starbucks)"
+    chains: String
+}
+
+"Cross-shopping behavior entry representing a chain and its visitation score"
+type CrossShoppingEntry {
+    "Chain identifier (mapped from PlaceIQ metric field)"
+    chainID: String
+    "Cross-shopping score/proportion for this chain"
+    value: Float
+}
+
+"Day-of-week visitation aggregation"
+type DayOfWeekVisitation {
+    "Day of the week with the highest visitation value"
+    topDay: String
+    "Sum of visitation values for weekdays (Monday-Friday)"
+    weekDay: Float
+    "Sum of visitation values for weekend days (Saturday+Sunday)"
+    weekend: Float
+}
+
+"Hourly visitation aggregated into time-of-day buckets"
+type HourlyVisitation {
+    "Sum of visitation values for morning hours (5-10)"
+    morning: Float
+    "Sum of visitation values for lunch hours (11-13)"
+    lunch: Float
+    "Sum of visitation values for afternoon hours (14-16)"
+    afternoon: Float
+    "Sum of visitation values for evening hours (17-22)"
+    evening: Float
+    "Sum of visitation values for night hours (23, 0-4)"
+    night: Float
+}
+
+"Census block group dwell entry representing a CBG and its visitation count"
+type CensusBlockGroupEntry {
+    "Census block group identifier"
+    censusBlockGroup: String
+    "Visitation score/count for this census block group"
+    value: Float
+}
+
+"Median distance or dwell time entry"
+type MedianEntry {
+    "Metric identifier (e.g., distance in miles) passed through as String"
+    metric: String
+    "Score/proportion for this median entry passed through as String"
+    value: String
+}
+
+type PlaceIQMetricsPage {
+    data: [PlaceIQMetrics]
+}

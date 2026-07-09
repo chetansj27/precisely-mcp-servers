@@ -1,48 +1,24 @@
 """
 Precisely API package.
 
-PreciselyAPI is composed from domain-specific mixins, each living in its own module:
+PreciselyAPI is composed from:
 
-    precisely/client.py          — BaseClient: session, auth, _validate_graphql_response
-    precisely/geocoding.py       — GeocodingMixin (9 methods)
-    precisely/tax_emergency.py   — TaxEmergencyMixin (10 methods)
-    precisely/verification.py    — VerificationMixin (5 methods)
-    precisely/timezone.py        — TimezoneMixin (2 methods)
-    precisely/geolocation.py     — GeolocationMixin (2 methods)
-    precisely/property_risk.py   — PropertyRiskMixin (9 methods)
-    precisely/demographics.py    — DemographicsMixin (8 methods)
-    precisely/graphql_advanced.py — GraphQLAdvancedMixin (5 methods)
-    precisely/spatial.py         — SpatialMixin (7 methods)
-    precisely/map_services.py    — MapServicesMixin (15 methods)
+    precisely/client.py           — BaseClient: session, auth, shared helpers
+    precisely/graphql_advanced.py — GraphQLAdvancedMixin (execute_graphql_query)
+    precisely/catalog.py          — CatalogMixin (catalog search, query planning + execution)
 """
 
 from .client import BaseClient
-from .geocoding import GeocodingMixin
-from .tax_emergency import TaxEmergencyMixin
-from .verification import VerificationMixin
-from .timezone import TimezoneMixin
-from .geolocation import GeolocationMixin
-from .property_risk import PropertyRiskMixin
-from .demographics import DemographicsMixin
 from .graphql_advanced import GraphQLAdvancedMixin
-from .spatial import SpatialMixin
-from .map_services import MapServicesMixin
+from .catalog import CatalogMixin
 
 
 class PreciselyAPI(
-    GeocodingMixin,
-    TaxEmergencyMixin,
-    VerificationMixin,
-    TimezoneMixin,
-    GeolocationMixin,
-    PropertyRiskMixin,
-    DemographicsMixin,
     GraphQLAdvancedMixin,
-    SpatialMixin,
-    MapServicesMixin,
+    CatalogMixin,
     BaseClient,
 ):
-    """Precisely API client — all 72 methods across 10 domain modules."""
+    """Precisely API client — catalog search and GraphQL query execution."""
 
 
 __all__ = ["PreciselyAPI"]

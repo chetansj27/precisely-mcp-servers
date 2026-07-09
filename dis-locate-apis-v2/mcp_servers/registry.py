@@ -4,28 +4,14 @@ import logging
 import sys
 
 from mcp_servers.tools import (
-    geocoding_address,
-    geolocation,
-    graphql_services,
-    map_services,
-    spatial_analysis,
-    tax_emergency,
-    timezone,
-    verification,
+    catalog_search,
 )
 from mcp_servers.tools.output_schemas import TOOL_OUTPUT_SCHEMAS
 
 logger = logging.getLogger(__name__)
 
 _ALL_MODULES = [
-    geocoding_address,
-    geolocation,
-    verification,
-    timezone,
-    tax_emergency,
-    spatial_analysis,
-    graphql_services,
-    map_services,
+    catalog_search,
 ]
 
 
@@ -60,5 +46,7 @@ def build_registry(precisely_api) -> tuple:
         )
         sys.exit(1)
 
-    logger.info(f"Tool-method cross-validation passed ({len(tools)} tools verified, {annotated} with outputSchema)")
+    logger.info(
+        f"Tool-method cross-validation passed ({len(tools)} tools verified, {annotated} with outputSchema)"
+    )
     return tools, tool_module_map

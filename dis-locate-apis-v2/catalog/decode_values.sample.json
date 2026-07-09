@@ -1,0 +1,23 @@
+[
+  {
+    "type_name": "ReplacementCost",
+    "field_name": "replacementCostConfidenceCode",
+    "code": "A",
+    "label": "High confidence",
+    "source": "authoritative_codebook"
+  },
+  {
+    "type_name": "ReplacementCost",
+    "field_name": "replacementCostConfidenceCode",
+    "code": "B",
+    "label": "Medium confidence",
+    "source": "authoritative_codebook"
+  },
+  {
+    "type_name": "ReplacementCost",
+    "field_name": "replacementCostConfidenceCode",
+    "code": "C",
+    "label": "Low confidence",
+    "source": "authoritative_codebook"
+  }
+]

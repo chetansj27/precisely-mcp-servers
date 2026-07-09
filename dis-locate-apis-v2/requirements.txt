@@ -1,6 +1,9 @@
 ﻿# Precisely MCP Server - Production Dependencies
 # Minimal dependencies for production MCP server operations
 
+# Catalog (pgvector / postgres) — optional; falls back to in-memory if not installed
+psycopg2-binary>=2.9.0
+
 # MCP Protocol Support
 mcp>=1.0.0
 
@@ -18,3 +21,7 @@ starlette>=0.27.0
 uvicorn>=0.23.0
 sse-starlette>=1.6.0
 anyio>=4.0.0
+
+# Optional: higher-quality local embedding backend for catalog vectors
+# (enable with CATALOG_EMBEDDINGS_BACKEND=sentence-transformers)
+sentence-transformers>=3.0.0

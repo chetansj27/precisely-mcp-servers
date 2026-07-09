@@ -20,6 +20,9 @@ def load_config() -> dict:
     api_key = os.getenv("PRECISELY_API_KEY")
     api_secret = os.getenv("PRECISELY_API_SECRET")
     base_url = os.getenv("PRECISELY_BASE_URL", "https://api.cloud.precisely.com")
+    planner_route = os.getenv("CATALOG_PLANNER_ROUTE", "deterministic")
+    planner_model_tier = os.getenv("CATALOG_PLANNER_MODEL_TIER", "slm")
+    strict_validation = os.getenv("CATALOG_STRICT_EXECUTION_VALIDATION", "false")
 
     if not api_key or not api_secret:
         logger.critical(
@@ -28,4 +31,11 @@ def load_config() -> dict:
         )
         sys.exit(1)
 
-    return {"api_key": api_key, "api_secret": api_secret, "base_url": base_url}
+    return {
+        "api_key": api_key,
+        "api_secret": api_secret,
+        "base_url": base_url,
+        "catalog_planner_route": planner_route,
+        "catalog_planner_model_tier": planner_model_tier,
+        "catalog_strict_execution_validation": strict_validation,
+    }
